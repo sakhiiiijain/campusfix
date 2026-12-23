@@ -22,7 +22,7 @@ flowchart LR
 | `complaints/models.py` | Tables, constraints and the priority score |
 | `complaints/views.py`, `api.py` | Thin layers that validate input and call services |
 | `insights/metrics.py` | Every analytics number |
-| `templates/`, `assets/`, `static/js/` | Interface. JavaScript is four small files without a framework, and the drawings are inline SVG |
+| `templates/`, `assets/`, `static/js/` | Interface. JavaScript is five small files without a framework, plus GSAP and Matter.js in `static/js/vendor/` for the front page only |
 
 ## One rule, one place
 

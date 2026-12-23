@@ -4,7 +4,9 @@
 
 - New look: a playable hostel on the front page, new colours, type and icons, and motion on every page
 - Category is picked from icon tiles, the door plate fills in live, and complaints show four stops of progress
-- "Pause motion" button, on top of the reduced-motion setting
+- Front page scenes: falling entrance, a pile of things to throw, sheets that slide over each other, a van ride and a dusty door
+- Devices with animations switched off now get a message and a "Play animations" button, instead of a page that looks broken
+- "Pause motion" button in the front page footer
 - First public deployment, on Render and Neon
 - Photos are kept in PostgreSQL, so they survive restarts without another service
 - Fixed the proxy count for Render, so login limits apply per visitor

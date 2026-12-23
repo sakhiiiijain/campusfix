@@ -91,8 +91,14 @@ with sync_playwright() as p:
 
     visitor = person(browser)
     look(visitor, "landing", "/")
-    # Everything on the front page's hostel can be repaired, also with animation switched off.
+    # The broken things fall and can be picked up.
+    visitor.locator("#pit").scroll_into_view_if_needed()
+    expect(visitor.locator(".pile .thing").first).to_have_css("opacity", "1")
+    # Everything on the hostel can be repaired, also on a device with animation switched off.
     visitor.emulate_media(reduced_motion="reduce")
+    visitor.goto(BASE + "/")
+    expect(visitor.get_by_role("button", name="Play animations")).to_be_visible()
+    visitor.get_by_role("button", name="Play animations").click(trial=True)
     for spot in visitor.locator(".spot").all():
         spot.click()
     expect(visitor.get_by_text("All five fixed.")).to_be_visible()

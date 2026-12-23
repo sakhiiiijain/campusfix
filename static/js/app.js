@@ -20,21 +20,26 @@ document.querySelectorAll("[data-print]").forEach((el) => el.addEventListener("c
 
 // --- Motion ------------------------------------------------------------------
 const root = document.documentElement;
-const still = () => root.hasAttribute("data-still") || matchMedia("(prefers-reduced-motion: reduce)").matches;
-const store = {
-  get: () => { try { return localStorage.getItem("still"); } catch { return null; } },
-  set: (on) => { try { localStorage.setItem("still", on ? "1" : ""); } catch { /* private window */ } },
-};
-const label = () =>
-  document.querySelectorAll("[data-motion]").forEach((b) => (b.textContent = root.hasAttribute("data-still") ? "Play motion" : "Pause motion"));
-root.toggleAttribute("data-still", Boolean(store.get()));
-label();
-document.querySelectorAll("[data-motion]").forEach((button) =>
-  button.addEventListener("click", () => {
-    store.set(root.toggleAttribute("data-still"));
-    label();
-  }),
-);
+const still = () => !root.hasAttribute("data-move");
+document.querySelectorAll("[data-motion]").forEach((button) => {
+  button.textContent = still() ? "Play motion" : "Pause motion";
+  button.addEventListener("click", () => window.setMotion(still()));
+});
+
+// Things further down the page drop in when you reach them.
+const DROP = "linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1)";
+if (!still() && !document.body.classList.contains("landing")) {
+  const below = [...document.querySelectorAll("main .card, main .row, main .number, main tbody tr")].filter((el) => el.getBoundingClientRect().top > innerHeight);
+  const arrive = new IntersectionObserver((entries) => {
+    let n = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      arrive.unobserve(target);
+      target.animate([{ opacity: 0, translate: "0 60px", rotate: `${n % 2 ? 2 : -2}deg` }, { opacity: 1, offset: 0.2 }, { opacity: 1, translate: "0 0", rotate: "0deg" }], { duration: 900, delay: n++ * 60, easing: DROP, fill: "backwards" });
+    }
+  });
+  below.forEach((el) => arrive.observe(el));
+}
 
 // Numbers count up to their value.
 document.querySelectorAll("[data-count]").forEach((el) => {
@@ -69,11 +74,9 @@ if (pupils.length)
   );
 
 // Confetti when something good happens.
-const party = document.querySelector("[data-party]");
-if (party && !still()) {
-  const from = party.getBoundingClientRect();
+function confetti(from, amount = 70) {
   const colours = ["#ffc01f", "#f7817b", "#0b6e75", "#5ccb8b", "#8edbe8", "#c42617"];
-  for (let i = 0; i < 70; i++) {
+  for (let i = 0; i < amount; i++) {
     const bit = document.createElement("i");
     bit.className = "bit";
     bit.setAttribute("aria-hidden", "true");
@@ -95,3 +98,5 @@ if (party && !still()) {
       .finished.then(() => bit.remove());
   }
 }
+const party = document.querySelector("[data-party]");
+if (party && !still()) confetti(party.getBoundingClientRect());

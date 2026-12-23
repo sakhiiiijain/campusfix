@@ -11,8 +11,12 @@ minute. Email is not connected yet.
 
 ![The front page: a pink hostel where visitors repair a fan, a light, a tap, the Wi-Fi and a door](docs/screenshots/landing.png)
 
-The front page is playable. Repair all five things and night falls. Everything is hand-drawn SVG, CSS and plain
-JavaScript, with no animation library. It respects the reduced-motion setting and has its own pause button.
+The hostel falls together piece by piece, and visitors can repair it. Further down, broken things rain onto the
+headline and can be thrown around, a van drives through the four stops of a repair, and desert sand wipes off a door.
+Built with hand-drawn SVG, [GSAP](https://gsap.com) and [Matter.js](https://brm.io/matter-js/). Visitors whose device
+has animations switched off get a still version and a button to play them.
+
+![Broken taps, fans, chairs and ducks piled on the words "Things break."](docs/screenshots/landing-pile.png)
 
 | Students | Maintenance staff | Admins |
 |---|---|---|
