@@ -21,7 +21,7 @@ python scripts/e2e.py http://localhost:8000 pick-a-password phone
 
 ## Results on 23 December 2026
 
-- 95 of 95 tests passed. Line coverage is 94%.
+- 95 of 96 tests passed. Line coverage is 94%.
 - The browser test passed at 1280 px and 390 px against gunicorn with `DEBUG=0`. Ten admin and shared
   pages had no sideways scrolling at 320, 390, 768 and 1024 px.
 - `build.sh` completed from a fresh clone into an empty database with production settings.
