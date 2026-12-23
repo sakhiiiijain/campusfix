@@ -1,0 +1,37 @@
+# Project status
+
+Updated 23 December 2026.
+
+| Phase | State |
+|---|---|
+| Application, all three roles | Done |
+| Database, migrations, constraints | Done, on PostgreSQL 16 |
+| Duplicate matching, priority, photos | Done |
+| Notifications, analytics, pilot scorecard | Done |
+| Tests | Done. [Results](docs/TESTING.md) |
+| Documentation, interview preparation | Done |
+| Launch kit | Drafts ready. Nothing sent |
+| Deployment | Configured, rehearsed locally. **Not live** |
+| Real users | **None yet** |
+
+## Waiting for the owner
+
+1. **Hosting accounts:** create Render, Neon, Cloudinary and Brevo accounts, then follow
+   [the deployment guide](docs/DEPLOYMENT.md). Free plans are enough.
+2. **Facts to confirm on campus:** whether hostel residents use the EMU portal, and the security contact.
+   See [the research](launch/RESEARCH.md).
+3. **Permission** from a warden and superintendent before any pilot. See
+   [what needs approval](launch/STRATEGY.md#what-needs-approval).
+
+## Never verified
+
+- The live services: Render, Neon, Cloudinary, Brevo
+- The CI workflow on GitHub, until its first run
+- Behaviour under load
+- The duplicate matcher on real complaints
+
+## Next, once people use it
+
+- Hindi interface for maintenance staff, if they ask for it
+- Whether private-room complaints should be hidden from other students
+- Two-factor login for admins before a campus-wide rollout

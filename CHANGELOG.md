@@ -1,0 +1,22 @@
+# Changelog
+
+## 1.0.0, 23 December 2026
+
+First complete version.
+
+- Student, staff and admin accounts, with invitations, email verification and login limits
+- Reporting with place, category, danger level and photos, plus "Me too"
+- Duplicate suggestions before sending, safe under simultaneous submissions
+- Priority score with visible arithmetic, admin override and a separate emergency queue
+- Staff jobs, status history, repair photos, ratings and reopening
+- Merge, split, danger review, people, places, CSV import and QR stickers
+- In-app notifications, and email for emergencies, new jobs and finished repairs
+- Analytics and a pilot scorecard computed from stored data
+- REST API with an OpenAPI schema
+- Render blueprint, CI workflow, documentation and launch kit
+
+Fixed before release:
+
+- Closed complaints no longer mix with open ones in "Most urgent", and open emergencies always lead
+- Students no longer see staff names in the timeline or the API
+- Sideways scrolling on phones and tablets

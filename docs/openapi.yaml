@@ -1,0 +1,1508 @@
+openapi: 3.0.3
+info:
+  title: CampusFix API
+  version: 1.0.0
+  description: 'Campus complaint management. Authenticate with `Authorization: Token
+    <key>`.'
+paths:
+  /api/v1/analytics/:
+    get:
+      operationId: analytics_retrieve
+      description: Admins only. Null means there is no data for that metric yet.
+      tags:
+      - analytics
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/v1/auth/register/:
+    post:
+      operationId: auth_register_create
+      description: Creates a student account. Any role in the request is ignored.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+          description: ''
+  /api/v1/auth/token/:
+    post:
+      operationId: auth_token_create
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Token'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Token'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Token'
+        required: true
+      security:
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+          description: ''
+    delete:
+      operationId: auth_token_destroy
+      description: Revoke the token sent in the Authorization header.
+      tags:
+      - auth
+      security:
+      - {}
+      responses:
+        '204':
+          description: No response body
+  /api/v1/complaints/:
+    get:
+      operationId: complaints_list
+      parameters:
+      - in: query
+        name: building
+        schema:
+          type: string
+      - in: query
+        name: category
+        schema:
+          type: string
+          enum:
+          - appliance
+          - carpentry
+          - civil
+          - cleaning
+          - electrical
+          - network
+          - other
+          - pest
+          - plumbing
+          - safety
+      - in: query
+        name: danger
+        schema:
+          type: integer
+      - in: query
+        name: mine
+        schema:
+          type: boolean
+        description: Only complaints the caller reported
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - in: query
+        name: q
+        schema:
+          type: string
+        description: 'Search title, place, description or #number'
+      - in: query
+        name: sort
+        schema:
+          type: string
+          enum:
+          - newest
+          - oldest
+          - supported
+          - urgent
+      - in: query
+        name: status
+        schema:
+          type: string
+          enum:
+          - active
+          - all
+          - assigned
+          - closed
+          - dismissed
+          - in_progress
+          - merged
+          - on_hold
+          - open
+          - reopened
+          - resolved
+          - unassigned
+      tags:
+      - complaints
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedComplaintList'
+          description: ''
+    post:
+      operationId: complaints_create
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Submit'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Submit'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Submit'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+        '409':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Match'
+          description: ''
+  /api/v1/complaints/{id}/:
+    get:
+      operationId: complaints_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ComplaintDetail'
+          description: ''
+  /api/v1/complaints/{id}/assign/:
+    post:
+      operationId: complaints_assign_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Assign'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Assign'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Assign'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/danger/:
+    post:
+      operationId: complaints_danger_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Danger'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Danger'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Danger'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/feedback/:
+    post:
+      operationId: complaints_feedback_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Feedback'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Feedback'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Feedback'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/merge/:
+    post:
+      operationId: complaints_merge_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Merge'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Merge'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Merge'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/priority/:
+    post:
+      operationId: complaints_priority_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Priority'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Priority'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Priority'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/reopen/:
+    post:
+      operationId: complaints_reopen_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Note'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Note'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Note'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/split/:
+    post:
+      operationId: complaints_split_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Split'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Split'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Split'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/status/:
+    post:
+      operationId: complaints_status_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Status'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Status'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Status'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/{id}/support/:
+    post:
+      operationId: complaints_support_create
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this complaint.
+        required: true
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Support'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Support'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Support'
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Complaint'
+          description: ''
+  /api/v1/complaints/check-duplicates/:
+    post:
+      operationId: complaints_check_duplicates_create
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - complaints
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DuplicateCheck'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DuplicateCheck'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DuplicateCheck'
+        required: true
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedMatchList'
+          description: ''
+  /api/v1/locations/:
+    get:
+      operationId: locations_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - locations
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLocationList'
+          description: ''
+  /api/v1/locations/{id}/:
+    get:
+      operationId: locations_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this location.
+        required: true
+      tags:
+      - locations
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Location'
+          description: ''
+  /api/v1/me/:
+    get:
+      operationId: me_retrieve
+      tags:
+      - me
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: notifications_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - notifications
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedNotificationList'
+          description: ''
+  /api/v1/users/:
+    get:
+      operationId: users_list
+      description: Admins only.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      tags:
+      - users
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUserList'
+          description: ''
+  /api/v1/users/{id}/:
+    get:
+      operationId: users_retrieve
+      description: Admins only.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this user.
+        required: true
+      tags:
+      - users
+      security:
+      - tokenAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+          description: ''
+components:
+  schemas:
+    Assign:
+      type: object
+      properties:
+        staff:
+          type: integer
+      required:
+      - staff
+    BlankEnum:
+      enum:
+      - ''
+    Category8aaEnum:
+      enum:
+      - electrical
+      - plumbing
+      - carpentry
+      - cleaning
+      - network
+      - appliance
+      - civil
+      - pest
+      - safety
+      - other
+      type: string
+      description: |-
+        * `electrical` - electrical
+        * `plumbing` - plumbing
+        * `carpentry` - carpentry
+        * `cleaning` - cleaning
+        * `network` - network
+        * `appliance` - appliance
+        * `civil` - civil
+        * `pest` - pest
+        * `safety` - safety
+        * `other` - other
+    CategoryEnum:
+      enum:
+      - electrical
+      - plumbing
+      - carpentry
+      - cleaning
+      - network
+      - appliance
+      - civil
+      - pest
+      - safety
+      - other
+      type: string
+      description: |-
+        * `electrical` - Electrical
+        * `plumbing` - Plumbing
+        * `carpentry` - Carpentry and furniture
+        * `cleaning` - Cleaning
+        * `network` - Internet and network
+        * `appliance` - Appliances
+        * `civil` - Walls, roof and civil
+        * `pest` - Pests and animals
+        * `safety` - Safety and security
+        * `other` - Other
+    Complaint:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        location:
+          allOf:
+          - $ref: '#/components/schemas/Location'
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        title:
+          type: string
+          maxLength: 120
+        danger:
+          allOf:
+          - $ref: '#/components/schemas/DangerEnum'
+          minimum: 0
+          maximum: 32767
+        danger_confirmed:
+          type: boolean
+          description: An admin has reviewed the danger level.
+        is_emergency:
+          type: boolean
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        assigned_to:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Name; trade when a student asks.
+        merged_into:
+          type: integer
+          nullable: true
+        unique_reports:
+          type: integer
+          readOnly: true
+        days_waiting:
+          type: integer
+          readOnly: true
+        base_score:
+          type: integer
+          readOnly: true
+        priority_override:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        score:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - assigned_to
+      - base_score
+      - category
+      - created_at
+      - danger
+      - days_waiting
+      - id
+      - is_emergency
+      - location
+      - score
+      - title
+      - unique_reports
+      - updated_at
+    ComplaintDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        location:
+          allOf:
+          - $ref: '#/components/schemas/Location'
+          readOnly: true
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        title:
+          type: string
+          maxLength: 120
+        danger:
+          allOf:
+          - $ref: '#/components/schemas/DangerEnum'
+          minimum: 0
+          maximum: 32767
+        danger_confirmed:
+          type: boolean
+          description: An admin has reviewed the danger level.
+        is_emergency:
+          type: boolean
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/StatusEnum'
+        assigned_to:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Name; trade when a student asks.
+        merged_into:
+          type: integer
+          nullable: true
+        unique_reports:
+          type: integer
+          readOnly: true
+        days_waiting:
+          type: integer
+          readOnly: true
+        base_score:
+          type: integer
+          readOnly: true
+        priority_override:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        score:
+          type: integer
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        resolved_at:
+          type: string
+          format: date-time
+          nullable: true
+        reports:
+          type: array
+          items:
+            $ref: '#/components/schemas/Report'
+          readOnly: true
+        history:
+          type: array
+          items:
+            $ref: '#/components/schemas/History'
+          readOnly: true
+      required:
+      - assigned_to
+      - base_score
+      - category
+      - created_at
+      - danger
+      - days_waiting
+      - history
+      - id
+      - is_emergency
+      - location
+      - reports
+      - score
+      - title
+      - unique_reports
+      - updated_at
+    Danger:
+      type: object
+      properties:
+        danger:
+          $ref: '#/components/schemas/DangerB41Enum'
+        reason:
+          type: string
+          default: ''
+          maxLength: 200
+      required:
+      - danger
+    DangerB41Enum:
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      type: integer
+      description: |-
+        * `1` - 1
+        * `2` - 2
+        * `3` - 3
+        * `4` - 4
+        * `5` - 5
+    DangerEnum:
+      enum:
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      type: integer
+      description: |-
+        * `1` - Minor: cosmetic or a small annoyance
+        * `2` - Low: works, but not properly
+        * `3` - Medium: blocks daily use
+        * `4` - High: someone could get hurt
+        * `5` - Emergency: immediate danger to people
+    DuplicateCheck:
+      type: object
+      properties:
+        location:
+          type: integer
+        category:
+          $ref: '#/components/schemas/Category8aaEnum'
+        title:
+          type: string
+          maxLength: 120
+          minLength: 5
+        description:
+          type: string
+          default: ''
+          maxLength: 2000
+      required:
+      - category
+      - location
+      - title
+    Feedback:
+      type: object
+      properties:
+        rating:
+          type: integer
+          maximum: 5
+          minimum: 1
+        comment:
+          type: string
+          default: ''
+          maxLength: 500
+      required:
+      - rating
+    History:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        old_status:
+          oneOf:
+          - $ref: '#/components/schemas/StatusEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        new_status:
+          $ref: '#/components/schemas/StatusEnum'
+        changed_by_role:
+          type: string
+          readOnly: true
+        changed_at:
+          type: string
+          format: date-time
+          readOnly: true
+        notes:
+          type: string
+          maxLength: 2000
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+          readOnly: true
+      required:
+      - changed_at
+      - changed_by_role
+      - id
+      - new_status
+      - photos
+    Location:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        building:
+          type: string
+          maxLength: 80
+        block:
+          type: string
+          default: ''
+          maxLength: 40
+        floor:
+          type: string
+          default: ''
+          maxLength: 20
+        room:
+          type: string
+          description: Room number or shared area.
+          maxLength: 60
+        label:
+          type: string
+          readOnly: true
+      required:
+      - building
+      - id
+      - label
+      - room
+    Match:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        status:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+        score:
+          type: number
+          format: double
+      required:
+      - created_at
+      - id
+      - score
+      - status
+      - title
+    Merge:
+      type: object
+      properties:
+        target:
+          type: integer
+          description: The complaint to keep.
+      required:
+      - target
+    Note:
+      type: object
+      properties:
+        photos:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: JPEG, PNG or WebP, up to 4.
+        notes:
+          type: string
+          default: ''
+          maxLength: 2000
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        complaint:
+          type: integer
+        text:
+          type: string
+          maxLength: 300
+        read_at:
+          type: string
+          format: date-time
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - complaint
+      - created_at
+      - id
+      - text
+    PaginatedComplaintList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Complaint'
+    PaginatedLocationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Location'
+    PaginatedMatchList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Match'
+    PaginatedNotificationList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+    PaginatedUserList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+    Photo:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        image:
+          type: string
+          format: uri
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - image
+    Priority:
+      type: object
+      properties:
+        value:
+          type: integer
+          maximum: 999
+          minimum: 0
+          nullable: true
+        reason:
+          type: string
+          default: ''
+          maxLength: 200
+      required:
+      - value
+    Register:
+      type: object
+      properties:
+        name:
+          type: string
+          maxLength: 120
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - name
+      - password
+    Report:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        reporter:
+          type: string
+          nullable: true
+          readOnly: true
+          description: Name; null when the caller is a student.
+        mine:
+          type: boolean
+          readOnly: true
+        description:
+          type: string
+          maxLength: 2000
+        photos:
+          type: array
+          items:
+            $ref: '#/components/schemas/Photo'
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - mine
+      - photos
+      - reporter
+    RoleEnum:
+      enum:
+      - student
+      - staff
+      - admin
+      type: string
+      description: |-
+        * `student` - Student
+        * `staff` - Staff
+        * `admin` - Admin
+    Split:
+      type: object
+      properties:
+        reports:
+          type: array
+          items:
+            type: integer
+          minItems: 1
+        title:
+          type: string
+          maxLength: 120
+          minLength: 5
+        category:
+          $ref: '#/components/schemas/Category8aaEnum'
+        danger:
+          $ref: '#/components/schemas/DangerB41Enum'
+        location:
+          type: integer
+      required:
+      - category
+      - danger
+      - reports
+      - title
+    Status:
+      type: object
+      properties:
+        photos:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: JPEG, PNG or WebP, up to 4.
+        notes:
+          type: string
+          default: ''
+          maxLength: 2000
+        status:
+          $ref: '#/components/schemas/StatusStatusEnum'
+      required:
+      - status
+    StatusEnum:
+      enum:
+      - open
+      - assigned
+      - in_progress
+      - on_hold
+      - reopened
+      - resolved
+      - dismissed
+      - merged
+      type: string
+      description: |-
+        * `open` - Open
+        * `assigned` - Assigned
+        * `in_progress` - In progress
+        * `on_hold` - On hold
+        * `reopened` - Reopened
+        * `resolved` - Resolved
+        * `dismissed` - Dismissed
+        * `merged` - Merged
+    StatusStatusEnum:
+      enum:
+      - open
+      - assigned
+      - in_progress
+      - on_hold
+      - reopened
+      - resolved
+      - dismissed
+      - merged
+      type: string
+      description: |-
+        * `open` - open
+        * `assigned` - assigned
+        * `in_progress` - in_progress
+        * `on_hold` - on_hold
+        * `reopened` - reopened
+        * `resolved` - resolved
+        * `dismissed` - dismissed
+        * `merged` - merged
+    Submit:
+      type: object
+      properties:
+        photos:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: JPEG, PNG or WebP, up to 4.
+        location:
+          type: integer
+        category:
+          $ref: '#/components/schemas/Category8aaEnum'
+        title:
+          type: string
+          maxLength: 120
+          minLength: 5
+        description:
+          type: string
+          maxLength: 2000
+        danger:
+          $ref: '#/components/schemas/DangerB41Enum'
+        submission_key:
+          type: string
+          format: uuid
+          description: Send the same UUID when retrying, so a retry never duplicates.
+        seen_ids:
+          type: array
+          items:
+            type: integer
+      required:
+      - category
+      - danger
+      - description
+      - location
+      - title
+    Support:
+      type: object
+      properties:
+        photos:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: JPEG, PNG or WebP, up to 4.
+        description:
+          type: string
+          default: ''
+          maxLength: 2000
+    Token:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          writeOnly: true
+      required:
+      - email
+      - password
+    TokenResponse:
+      type: object
+      properties:
+        token:
+          type: string
+      required:
+      - token
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        name:
+          type: string
+          maxLength: 120
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        trade:
+          type: string
+          description: Staff only, e.g. Electrician or Plumber.
+          maxLength: 60
+        email_verified:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - name
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sessionid
+    tokenAuth:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Token-based authentication with required prefix "Token"
