@@ -1,5 +1,4 @@
 import io
-import tempfile
 import uuid
 
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -11,9 +10,7 @@ from complaints import services
 from complaints.models import Location
 
 PASSWORD = "correct-horse-battery"
-MEDIA = tempfile.mkdtemp(prefix="campusfix-test-")
 fast = override_settings(
-    MEDIA_ROOT=MEDIA,
     PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"],
     REQUIRE_EMAIL_VERIFICATION=False,
     ALLOWED_EMAIL_DOMAINS=[],

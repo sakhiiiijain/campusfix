@@ -12,12 +12,12 @@ Updated 23 December 2026.
 | GitHub | [Public repository](https://github.com/sakhiiiijain/campusfix). First CI run passed |
 | Documentation, interview preparation | Done |
 | Launch kit | Drafts ready. Nothing sent |
-| Deployment | [Live demo](https://campusfix-app-0b5s.onrender.com) on Render and Neon free plans. No email or permanent photos yet |
+| Deployment | [Live demo](https://campusfix-app-0b5s.onrender.com) on Render and Neon free plans. Photos are kept in the database. No email yet |
 | Real users | **None yet** |
 
 ## Waiting for the owner
 
-1. **Before real students use it:** connect Cloudinary (photos) and Brevo (email), then set
+1. **Before real students use it:** connect Brevo (email), then set
    `REQUIRE_EMAIL_VERIFICATION=1`. See [the deployment guide](docs/DEPLOYMENT.md).
 2. **Facts to confirm on campus:** whether hostel residents use the EMU portal, and the security contact.
    See [the research](launch/RESEARCH.md).
@@ -26,7 +26,7 @@ Updated 23 December 2026.
 
 ## Never verified
 
-- Cloudinary and Brevo
+- Brevo
 - A full complaint, from report to rating, on the live site
 - Behaviour under load
 - The duplicate matcher on real complaints

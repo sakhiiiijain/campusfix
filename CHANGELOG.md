@@ -3,6 +3,7 @@
 ## Unreleased
 
 - First public deployment, on Render and Neon
+- Photos are kept in PostgreSQL, so they survive restarts without another service
 - Fixed the proxy count for Render, so login limits apply per visitor
 
 ## 1.0.0, 23 December 2026

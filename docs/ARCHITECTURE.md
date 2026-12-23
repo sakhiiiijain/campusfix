@@ -10,7 +10,7 @@ flowchart LR
   V --> S[Services<br>complaints/services.py]
   A --> S
   S --> D[(PostgreSQL)]
-  S --> I[Photo storage<br>Cloudinary or local disk]
+  S --> I[Photo storage<br>PostgreSQL, or Cloudinary]
   S -->|after commit| M[Email<br>Brevo HTTPS API]
 ```
 

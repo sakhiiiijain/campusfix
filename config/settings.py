@@ -116,14 +116,13 @@ STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 MEDIA_URL = "/media/"
-MEDIA_ROOT = BASE_DIR / "media"
 
 USE_CLOUDINARY = bool(os.environ.get("CLOUDINARY_URL"))
 STORAGES = {
     "default": {
         "BACKEND": "complaints.storage.CloudinaryStorage"
         if USE_CLOUDINARY
-        else "django.core.files.storage.FileSystemStorage"
+        else "complaints.storage.DatabaseStorage"
     },
     "staticfiles": {
         "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage"

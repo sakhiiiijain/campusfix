@@ -232,6 +232,17 @@ class Photo(models.Model):
         ]
 
 
+class StoredFile(models.Model):
+    """Photo bytes for DatabaseStorage. Free hosts erase their disk, the database survives."""
+
+    name = models.CharField(max_length=200, unique=True)
+    data = models.BinaryField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+
 class AuditEvent(models.Model):
     """Administrative changes that are not status changes."""
 

@@ -583,7 +583,7 @@ def notifications(request):
 
 @login_required
 def media(request, path):
-    """Local photo storage only. Cloudinary serves its own URLs."""
+    """Photos kept in the database. Cloudinary serves its own URLs."""
     if settings.USE_CLOUDINARY or not re.fullmatch(r"photos/[0-9a-f]{32}\.jpg", path):
         raise Http404
     try:

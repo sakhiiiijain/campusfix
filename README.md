@@ -7,7 +7,7 @@ reporting one leaking tap become one job with ten reports behind it, ranked by a
 check.
 
 **Live demo:** [campusfix-app-0b5s.onrender.com](https://campusfix-app-0b5s.onrender.com). It sleeps when idle, so the first visit can take a
-minute. Email is not connected yet, and uploaded photos can disappear.
+minute. Email is not connected yet.
 
 ![Admin overview with the emergency queue](docs/screenshots/admin-overview.png)
 

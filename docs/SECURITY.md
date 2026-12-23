@@ -19,8 +19,8 @@
 
 ## Known limits
 
-- With Cloudinary, a photo can be opened by anyone who has its address. The address is random and
-  never listed. Local storage requires a login.
+- Photos are kept in the database and need a login. If you switch to Cloudinary, anyone who has a
+  photo's random address can open it.
 - Every student can see every complaint, including ones about private rooms. The form warns about
   personal things in photos. Ask pilot users whether this is acceptable before growing.
 - `TRUSTED_PROXY_COUNT` must match the host. If it is too high, a client can fake its address and

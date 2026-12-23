@@ -1,13 +1,12 @@
 # Deployment
 
-This setup uses the free plans of four services. Each needs an account in your name. None should need
+This setup uses the free plans of three services. Each needs an account in your name. None should need
 a paid plan for a pilot, but limits change, so check each pricing page first.
 
 | Service | For | Watch out for |
 |---|---|---|
 | Render | The app and HTTPS | Sleeps after about 15 idle minutes, then takes up to a minute to wake. Small monthly bandwidth |
-| Neon | PostgreSQL | Limited storage and compute hours |
-| Cloudinary | Photos | Limited monthly credits |
+| Neon | PostgreSQL and photos | Limited storage and compute hours. Watch storage as photos add up |
 | Brevo | Email | Daily sending limit. The sender address must be verified |
 
 Render's own free PostgreSQL is not used because it is deleted after 30 days. Render's free plan also
@@ -17,24 +16,22 @@ blocks SMTP, which is why email goes through Brevo's HTTPS API.
 
 1. **Neon:** create a project in Singapore. Copy the direct connection string, the one without
    `-pooler` in the host.
-2. **Cloudinary:** copy the `cloudinary://…` environment variable from the dashboard.
-3. **Brevo:** verify a sender address and create an API key.
-4. **Render:** choose New, then Blueprint, and select this repository. `render.yaml` describes the
+2. **Brevo:** verify a sender address and create an API key.
+3. **Render:** choose New, then Blueprint, and select this repository. `render.yaml` describes the
    service. Fill in the values it asks for:
 
    | Variable | Value |
    |---|---|
    | `DATABASE_URL` | From step 1 |
-   | `CLOUDINARY_URL` | From step 2 |
-   | `BREVO_API_KEY`, `DEFAULT_FROM_EMAIL` | From step 3 |
+   | `BREVO_API_KEY`, `DEFAULT_FROM_EMAIL` | From step 2 |
    | `ADMIN_EMAIL` | Your address |
    | `EMERGENCY_CONTACT` | The real security contact, with its number |
    | `ALLOWED_EMAIL_DOMAINS` | The campus email domain |
 
-5. **First admin:** open the deploy log, find "Admin ready" and open the link below it within 3 days.
+4. **First admin:** open the deploy log, find "Admin ready" and open the link below it within 3 days.
    Choose a password. The link then stops working.
-6. **Places:** import a CSV under Places. The header is `building,block,floor,room`.
-7. **Staff:** add them under People and pass each person their link privately.
+5. **Places:** import a CSV under Places. The header is `building,block,floor,room`.
+6. **Staff:** add them under People and pass each person their link privately.
 
 `build.sh` runs on every deploy: install, collect static files, migrate, check settings, create the
 first admin if none exists.
@@ -54,6 +51,8 @@ Do not run `scripts/e2e.py` or `seed_demo` against the pilot site. Both create f
 
 ## Later
 
+- **Many photos:** set `CLOUDINARY_URL` to keep new photos on Cloudinary. Move existing ones first, because
+  the app reads from one place at a time.
 - **Own domain:** add it in Render, then set `ALLOWED_HOSTS` and `SITE_URL`. A domain costs money.
 - **Backups:** run `pg_dump "$DATABASE_URL" > backup.sql` weekly, and store the file privately because
   it holds personal data. Test restoring it once.

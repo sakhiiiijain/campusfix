@@ -7,14 +7,6 @@ from django.core.checks import Tags, Warning, register
 @register(Tags.security, deploy=True)
 def production_services(app_configs, **kwargs):
     found = []
-    if not settings.USE_CLOUDINARY:
-        found.append(
-            Warning(
-                "CLOUDINARY_URL is not set, so photos go to the local disk. Hosts such as Render "
-                "erase it on every deploy.",
-                id="campusfix.W001",
-            )
-        )
     if not settings.BREVO_API_KEY:
         found.append(
             Warning(

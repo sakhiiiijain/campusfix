@@ -33,6 +33,7 @@ complaint.
 | Report | complaint, user, description, created_at |
 | StatusHistory | complaint, old_status, new_status, changed_by, changed_at, notes |
 | Photo | report *or* update, image, created_at |
+| StoredFile | name (unique), photo bytes, created_at |
 | AuditEvent | complaint, kind, actor, detail, created_at |
 | DuplicateSuggestion | complaint, user, created_complaint, score, decision, created_at |
 | Feedback | complaint, user, rating, comment, created_at |
