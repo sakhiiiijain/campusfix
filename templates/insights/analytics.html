@@ -1,6 +1,6 @@
 {% extends "base.html" %}{% load campusfix static %}{% block title %}Analytics: CampusFix{% endblock %}
 {% block head %}<script src="{% static 'js/charts.js' %}" defer></script>{% endblock %}
-{% block content %}<div class="flex flex-wrap items-end justify-between gap-4"><div><h1>Analytics</h1><p class="mt-1 text-muted">Counted from the database each time you open this page.</p></div><a class="btn btn-line" href="{% url 'pilot' %}">Pilot scorecard</a></div>
+{% block content %}<div class="mast n-sky"><div><h1>Analytics</h1><p>Counted from the database each time you open this page.</p><a class="btn btn-main mt-4" href="{% url 'pilot' %}">Pilot scorecard</a></div>{% things "fan router bulb" %}</div>
 <dl class="deal mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
 {% include "insights/_stat.html" with tone="n-sky" label="Complaints submitted" value=m.complaints_submitted note=m.complaints_active note_tail=" open now" %}
 {% include "insights/_stat.html" with tone="n-sun" label="Resolved" value=m.complaints_resolved %}

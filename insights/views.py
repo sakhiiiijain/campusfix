@@ -9,6 +9,7 @@ from . import metrics
 @role_required("admin")
 def manage(request):
     complaints = Complaint.objects.select_related("location", "assigned_to")
+    active = complaints.active().count()
     return render(
         request,
         "insights/manage.html",
@@ -16,7 +17,11 @@ def manage(request):
             "emergencies": complaints.emergencies().by_urgency(),
             "top": complaints.active().exclude(danger=5).by_urgency()[:8],
             "unassigned": complaints.active().filter(assigned_to__isnull=True).count(),
-            "active": complaints.active().count(),
+            "active": active,
+            "heading": f"{active} thing{'' if active == 1 else 's'} to fix"
+            if active
+            else "All quiet",
+            "pins": complaints.active().by_urgency()[:8],
             "reopened": complaints.filter(status="reopened").count(),
             "unconfirmed": complaints.active()
             .filter(danger__gte=4, danger_confirmed=False)

@@ -1,5 +1,5 @@
-{% extends "base.html" %}{% block title %}People: CampusFix{% endblock %}
-{% block content %}<h1>People</h1>
+{% extends "base.html" %}{% load campusfix %}{% block title %}People: CampusFix{% endblock %}
+{% block content %}<div class="mast n-leaf"><div><h1>People</h1></div>{% things "spanner bucket duck" %}</div>
 <div class="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
 <section class="min-w-0"><form class="flex flex-wrap gap-2" role="search"><input class="input min-w-0 flex-1" type="search" name="q" value="{{ q }}" placeholder="Name or email" aria-label="Search people"><select class="input w-auto" name="role" aria-label="Role"><option value="">Every role</option>{% for value, label in roles %}<option value="{{ value }}" {% if role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-line">Search</button></form>
 <div class="card mt-4 relative overflow-x-auto"><table class="data"><thead><tr><th>Name</th><th>Role</th><th>Joined</th><th><span class="sr-only">Edit</span></th></tr></thead><tbody>

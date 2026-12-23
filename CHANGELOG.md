@@ -7,6 +7,8 @@
 - Front page scenes: falling entrance, a pile of things to throw, sheets that slide over each other, a van ride and a dusty door
 - A working demo phone: report a made-up problem in four taps and watch it get repaired
 - The van ride goes from morning to night, the page ends on the repaired hostel, and doors close between pages
+- The dashboard and job list open on a live campus street with a pin for each open complaint, and a sky that follows the clock
+- The front page stays open to people who are logged in, instead of sending them to their dashboard
 - Optional sound, off until someone turns it on, and a preview picture for shared links
 - Devices with animations switched off now get a message and a "Play animations" button, instead of a page that looks broken
 - "Pause motion" button in the front page footer

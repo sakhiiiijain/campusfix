@@ -1,0 +1,8 @@
+{% load campusfix %}{# The campus right now: one pin for each open complaint. #}
+<section class="campus"><div class="campus-sky" aria-hidden="true"><i class="orb"></i><svg class="puffs" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMin slice" fill="#fff"><path class="puff" d="M90 110a28 28 0 0 1 7-55 41 41 0 0 1 75-12 31 31 0 0 1 48 28 20 20 0 0 1-3 39z"/><path class="puff" d="M690 86a24 24 0 0 1 6-46 36 36 0 0 1 66-10 27 27 0 0 1 42 24 17 17 0 0 1-3 32z"/></svg></div>
+<svg class="campus-hills" viewBox="0 0 2400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V190C160 70 300 80 460 170C600 60 780 40 960 170C1120 90 1260 110 1400 190C1560 60 1760 50 1920 180C2080 90 2240 100 2400 190V300Z" fill="#5ccb8b"/></svg>
+<svg class="campus-town" viewBox="0 0 2400 260" preserveAspectRatio="xMinYMax slice" aria-hidden="true">{% include "_town.html" %}</svg><div class="campus-dusk" aria-hidden="true"></div>
+<div class="campus-say"><h1>{{ heading }}</h1><p>{{ line }}</p></div>
+{% if pins %}<ul class="pins" aria-label="Open on campus">{% for c in pins %}<li><a class="pin cat-{{ c.category }}{% if c.danger >= 4 %} hot{% endif %}" href="{% url 'complaint_detail' c.pk %}">{% cat_icon c.category %}<span>{{ c.title|truncatechars:34 }}</span></a></li>{% endfor %}</ul>{% endif %}
+<svg class="campus-who" viewBox="0 0 200 210" aria-hidden="true">{% if user.is_admin %}{% include "_boss.html" %}{% else %}{% include "_fixer.html" %}{% endif %}</svg>
+<div class="campus-road" aria-hidden="true"></div><svg class="campus-van" viewBox="-56 -64 116 66" aria-hidden="true">{% include "_van.html" %}</svg></section>

@@ -7,6 +7,9 @@
   const apply = () => root.toggleAttribute("data-move", read() ? read() === "on" : !quiet.matches);
   apply();
   quiet.addEventListener("change", apply);
+  // The sky on the dashboard follows the clock.
+  const hour = new Date().getHours();
+  root.dataset.sky = hour < 6 || hour >= 19 ? "night" : hour >= 17 ? "dusk" : "day";
   // Doors: they close on the way out of the front page and open on the next one.
   try {
     if (sessionStorage.getItem("door")) root.toggleAttribute("data-enter", true);
@@ -14,7 +17,7 @@
   } catch { /* private window */ }
   addEventListener("pageshow", (event) => event.persisted && (root.removeAttribute("data-leave"), root.removeAttribute("data-enter")));
   addEventListener("click", (event) => {
-    const link = event.target.closest?.(".landing a[href^='/']");
+    const link = event.target.closest?.(".landing a[href^='/'], a.logo");
     if (!link || !root.hasAttribute("data-move") || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     try { sessionStorage.setItem("door", "1"); } catch { /* private window */ }

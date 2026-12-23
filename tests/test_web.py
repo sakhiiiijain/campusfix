@@ -185,6 +185,23 @@ class PermissionTests(TestCase):
         page = self.client.get(reverse("complaint_detail", args=[c.pk]))
         self.assertNotContains(page, "<script>alert(1)")
 
+    def test_front_page_opens_when_logged_in(self):
+        for who, label in (
+            ("student", "my reports"),
+            ("staff", "my jobs"),
+            ("admin", "the dashboard"),
+        ):
+            self.client.force_login(self.people[who])
+            page = self.client.get(reverse("landing"))
+            self.assertContains(page, f"Open {label}")
+            self.assertNotContains(page, reverse("register"))
+
+    def test_dashboard_pins_open_complaints(self):
+        self.client.force_login(self.people["admin"])
+        page = self.client.get(reverse("manage"))
+        self.assertContains(page, "1 thing to fix")
+        self.assertContains(page, 'class="pin ')
+
     def test_security_headers_and_csrf(self):
         page = self.client.get(reverse("landing"))
         self.assertIn("default-src 'self'", page.headers["Content-Security-Policy"])

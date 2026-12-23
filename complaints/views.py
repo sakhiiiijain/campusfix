@@ -39,7 +39,7 @@ PAGE = 20
 
 
 def landing(request):
-    return redirect("home") if request.user.is_authenticated else render(request, "landing.html")
+    return render(request, "landing.html")
 
 
 def healthz(request):

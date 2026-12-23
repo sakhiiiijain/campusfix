@@ -1,6 +1,6 @@
 from django import template
 from django.templatetags.static import static
-from django.utils.html import format_html
+from django.utils.html import format_html, format_html_join
 
 register = template.Library()
 
@@ -50,6 +50,19 @@ def danger_dots(level):
         '<span class="danger danger-{0}" title="Danger {0} of 5">{1}<em>Danger {0}</em></span>',
         level,
         bars,
+    )
+
+
+@register.simple_tag
+def things(names):
+    """Drawings from static/things.svg that drop into a page heading."""
+    return format_html(
+        '<div class="things" aria-hidden="true">{}</div>',
+        format_html_join(
+            "",
+            '<svg><use href="{}#{}"/></svg>',
+            ((static("things.svg"), name) for name in names.split()),
+        ),
     )
 
 
