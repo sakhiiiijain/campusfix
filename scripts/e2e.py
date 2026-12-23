@@ -79,7 +79,7 @@ def fill_report(page, title):
     page.locator("[data-level='1']").select_option("B")
     page.locator("[data-level='2']").select_option(ROOM[0])
     page.locator("[data-level='3']").select_option(label=ROOM)
-    page.get_by_label("Category").select_option("plumbing")
+    page.locator(".cats").get_by_text("Plumbing").click()
     page.get_by_label("What is wrong?").fill(title)
     page.get_by_label("Details").fill("Started this morning, water under the bed.")
     page.get_by_label("Photos").set_input_files(picture())
@@ -91,6 +91,15 @@ with sync_playwright() as p:
 
     visitor = person(browser)
     look(visitor, "landing", "/")
+    # Everything on the front page's hostel can be repaired, also with animation switched off.
+    visitor.emulate_media(reduced_motion="reduce")
+    for spot in visitor.locator(".spot").all():
+        spot.click()
+    expect(visitor.get_by_text("All five fixed.")).to_be_visible()
+    look(visitor, "landing-night", full=False)
+    visitor.get_by_role("button", name="Break it all again").click()
+    expect(visitor.get_by_text("Five things are broken in here.")).to_be_visible()
+    visitor.emulate_media(reduced_motion="no-preference")
     look(visitor, "login", "/login/")
     look(visitor, "register", "/register/")
     visitor.get_by_label("Full name").fill("New Student")
@@ -152,7 +161,7 @@ with sync_playwright() as p:
     card = staff.locator("li", has_text=ROOM).filter(has_text="Tap leaking in my room")
     card.get_by_role("button", name="Start").click()
     expect(staff.get_by_text("Status updated.")).to_be_visible()
-    staff.get_by_text("Resolved", exact=True).click()
+    staff.get_by_role("radio", name="Resolved").check()
     staff.get_by_label("Note").fill("Replaced the washer and tested for ten minutes.")
     staff.get_by_label("Photos of the repair").set_input_files(picture())
     look(staff, "staff-update")

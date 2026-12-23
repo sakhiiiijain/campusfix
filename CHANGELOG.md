@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- New look: a playable hostel on the front page, new colours, type and icons, and motion on every page
+- Category is picked from icon tiles, the door plate fills in live, and complaints show four stops of progress
+- "Pause motion" button, on top of the reduced-motion setting
 - First public deployment, on Render and Neon
 - Photos are kept in PostgreSQL, so they survive restarts without another service
 - Fixed the proxy count for Render, so login limits apply per visitor

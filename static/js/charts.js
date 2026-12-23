@@ -1,8 +1,8 @@
 // Plain SVG charts with hover tooltips. Data comes from the page, not from another request.
 const data = JSON.parse(document.getElementById("chart-data").textContent);
 const NS = "http://www.w3.org/2000/svg";
-const OPENED = "#1c4fb8";
-const RESOLVED = "#d98a00";
+const OPENED = "#0b6e75";
+const RESOLVED = "#f7817b";
 
 function el(name, attributes, text) {
   const node = document.createElementNS(NS, name);
@@ -35,12 +35,12 @@ function tooltip(box) {
 function column(x, y, width, height, fill) {
   const r = Math.min(4, height, width / 2);
   const d = `M${x},${y + height}v${-(height - r)}q0,${-r} ${r},${-r}h${width - 2 * r}q${r},0 ${r},${r}v${height - r}z`;
-  return el("path", { d, fill });
+  return el("path", { d, fill, class: "up" });
 }
 function bar(x, y, width, height, fill) {
   const r = Math.min(4, width, height / 2);
   const d = `M${x},${y}h${width - r}q${r},0 ${r},${r}v${height - 2 * r}q0,${r} ${-r},${r}h${-(width - r)}z`;
-  return el("path", { d, fill });
+  return el("path", { d, fill, class: "along" });
 }
 
 function niceMax(value) {

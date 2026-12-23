@@ -1,3 +1,5 @@
 {% extends "base.html" %}
-{% block content %}<div class="mx-auto max-w-md py-4 sm:py-10"><h1>{% block heading %}{% endblock %}</h1>{% block intro %}{% endblock %}
-<div class="card pad mt-6">{% block form %}{% endblock %}</div>{% block after %}{% endblock %}</div>{% endblock %}
+{% block content %}<div class="knock mx-auto max-w-5xl">
+<div class="knock-door"><svg viewBox="0 0 360 420" preserveAspectRatio="xMidYMin meet" aria-hidden="true"><path d="M20 420V170C20 100 120 100 180 30C240 100 340 100 340 170V420Z" fill="#fff3dc"/><path d="M50 420V178C50 126 130 122 180 68C230 122 310 126 310 178V420Z" fill="#0b6e75"/><g fill="#17909a"><path d="M76 290H168V390H76ZM192 290H284V390H192Z"/></g><circle cx="284" cy="272" r="11" fill="#ffc01f"/><rect x="92" y="150" width="176" height="104" rx="52" fill="#0b2f3a"/><g class="eyes"><ellipse cx="146" cy="202" rx="28" ry="31" fill="#fff"/><ellipse cx="214" cy="202" rx="28" ry="31" fill="#fff"/></g><g class="pupil" fill="#22181a"><circle cx="146" cy="202" r="13"/><circle cx="214" cy="202" r="13"/></g><g class="lids" fill="#a8653c"><path d="M116 168H176V236H116ZM184 168H244V236H184Z"/></g><rect x="92" y="150" width="176" height="104" rx="52" fill="none" stroke="#ffc01f" stroke-width="10"/></svg></div>
+<div class="p-6 sm:p-10"><h1>{% block heading %}{% endblock %}</h1>{% block intro %}{% endblock %}
+<div class="mt-6">{% block form %}{% endblock %}</div>{% block after %}{% endblock %}</div></div>{% endblock %}

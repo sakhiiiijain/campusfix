@@ -1,4 +1,5 @@
 from django import template
+from django.templatetags.static import static
 from django.utils.html import format_html
 
 register = template.Library()
@@ -49,4 +50,23 @@ def danger_dots(level):
         '<span class="danger danger-{0}" title="Danger {0} of 5">{1}<em>Danger {0}</em></span>',
         level,
         bars,
+    )
+
+
+@register.simple_tag
+def cat_icon(name):
+    """One icon from static/icons.svg. Decorative: the text next to it says the same."""
+    return format_html(
+        '<svg class="icon" aria-hidden="true"><use href="{}#{}"/></svg>', static("icons.svg"), name
+    )
+
+
+STEPS = ["open", "assigned", "in_progress", "resolved"]
+
+
+@register.simple_tag
+def step_of(status):
+    """How far along the four stops a complaint is, from 1 to 4."""
+    return {"on_hold": 3, "reopened": 1}.get(status) or (
+        STEPS.index(status) + 1 if status in STEPS else 0
     )

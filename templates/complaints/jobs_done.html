@@ -1,2 +1,2 @@
 {% extends "base.html" %}{% block title %}Completed jobs: CampusFix{% endblock %}
-{% block content %}<h1>Completed jobs</h1>{% if page.object_list %}<ul class="card mt-6">{% for c in page %}{% include "complaints/_row.html" %}{% endfor %}</ul>{% include "_pager.html" %}{% else %}<p class="card pad mt-6">Jobs you finish are listed here.</p>{% endif %}{% endblock %}
+{% block content %}<h1>Completed jobs</h1>{% if page.object_list %}<ul class="rows mt-6">{% for c in page %}{% include "complaints/_row.html" %}{% endfor %}</ul>{% include "_pager.html" %}{% else %}<p class="card pad mt-6">Jobs you finish are listed here.</p>{% endif %}{% endblock %}

@@ -1,3 +1,3 @@
 <p class="hint num mt-5">{{ page.paginator.count }} complaint{{ page.paginator.count|pluralize }}{% if filtered %}. <a class="link" href="{{ request.path }}">Clear filters</a>{% endif %}</p>
-{% if page.object_list %}<ul class="card mt-2">{% for c in page %}{% include "complaints/_row.html" %}{% endfor %}</ul>{% include "_pager.html" %}
-{% else %}<div class="card pad mt-2 text-center"><p class="font-display text-xl font-semibold">Nothing here</p><p class="mt-1 text-muted">{% if filtered %}No complaint matches these filters.{% else %}No complaints have been reported yet.{% endif %}</p></div>{% endif %}
+{% if page.object_list %}<ul class="rows mt-2">{% for c in page %}{% include "complaints/_row.html" %}{% endfor %}</ul>{% include "_pager.html" %}
+{% else %}<div class="card pad mt-2 py-12 text-center">{% include "_catnap.html" %}<p class="font-display text-xl font-semibold">Nothing here</p><p class="mt-1 text-muted">{% if filtered %}No complaint matches these filters.{% else %}No complaints have been reported yet.{% endif %}</p></div>{% endif %}

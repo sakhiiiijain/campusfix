@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% block title %}Your account: CampusFix{% endblock %}
 {% block content %}<div class="max-w-xl"><h1>Your account</h1>
 <dl class="card pad mt-6 grid grid-cols-[auto_1fr] gap-x-8 gap-y-2"><dt class="text-muted">Name</dt><dd>{{ user.name }}</dd><dt class="text-muted">Email</dt><dd class="break-all">{{ user.email }}</dd><dt class="text-muted">Role</dt><dd>{{ user.get_role_display }}</dd></dl>
-<p class="mt-4"><a class="link" href="{% url 'password_reset' %}">Change password</a></p>
+<p class="mt-5 flex flex-wrap items-center gap-6"><a class="link" href="{% url 'password_reset' %}">Change password</a><button type="button" class="link-btn" data-motion>Pause motion</button></p>
 {% if user.is_student %}<details class="card mt-10"><summary class="pad font-semibold">Close my account</summary><form method="post" class="pad space-y-4 border-t border-line">{% csrf_token %}<p>Your name and email are erased for good. Your reports stay, without your name.</p><label class="field"><span>Your password</span><input type="password" name="password" required autocomplete="current-password"></label><button class="btn btn-alarm">Close my account</button></form></details>{% endif %}</div>{% endblock %}

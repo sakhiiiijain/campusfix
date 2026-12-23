@@ -1,40 +1,38 @@
-{% load static %}<!doctype html>
+{% load static campusfix %}<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}CampusFix{% endblock %}</title>
   <meta name="description" content="Report campus maintenance problems once and follow them until they are fixed.">
-  <meta name="theme-color" content="#14202f">
+  <meta name="theme-color" content="#8edbe8">
   <link rel="icon" href="{% static 'favicon.svg' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/app.js' %}" defer></script>
   {% block head %}{% endblock %}
 </head>
-<body class="flex min-h-dvh flex-col">
+<body class="flex min-h-dvh flex-col {% block body_class %}{% endblock %}">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded focus:bg-white focus:p-3">Skip to content</a>
 {% if DEMO_MODE %}<p class="no-print bg-sign px-4 py-1.5 text-center text-sm font-semibold">Demo site. All people, places and complaints here are made up.</p>{% endif %}
 {% block shell %}
-<header class="no-print bg-ink text-white">
-  <div class="wrap flex h-16 items-center gap-6">
-    <a href="{% url 'landing' %}" class="flex items-center gap-2 font-display text-xl font-bold">
-      <img src="{% static 'favicon.svg' %}" alt="" class="size-8 rounded-md ring-1 ring-white/25">CampusFix
-    </a>
+<header class="top no-print">
+  <div class="wrap flex h-18 items-center gap-5 max-[400px]:gap-2">
+    <a href="{% url 'landing' %}" class="logo" translate="no"><img src="{% static 'favicon.svg' %}" alt="" width="40" height="40" class="size-10 rounded-xl">CampusFix</a>
     {% if user.is_authenticated %}
     <nav aria-label="Main" class="hidden gap-1 lg:flex">{% include "_nav.html" with style="top" %}</nav>
     <div class="ml-auto flex items-center gap-1">
-      <a href="{% url 'notifications' %}" class="relative grid size-11 place-items-center rounded-lg hover:bg-ink-2" aria-label="Notifications{% if unread %}, {{ unread }} unread{% endif %}">
-        <svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg>
-        {% if unread %}<span class="num absolute top-1 right-0.5 min-w-5 rounded-full bg-sign px-1 text-center text-xs leading-5 font-bold text-ink">{{ unread }}</span>{% endif %}
+      <a href="{% url 'notifications' %}" class="relative grid size-11 place-items-center rounded-full transition-colors hover:bg-white" aria-label="Notifications{% if unread %}, {{ unread }} unread{% endif %}">
+        <svg viewBox="0 0 24 24" class="icon bell {% if unread %}has{% endif %}" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9M10 20a2 2 0 0 0 4 0"/></svg>
+        {% if unread %}<span class="num absolute top-0.5 right-0 min-w-5 rounded-full bg-alarm px-1 text-center text-xs leading-5 font-bold text-white">{{ unread }}</span>{% endif %}
       </a>
-      <a href="{% url 'account' %}" class="hidden max-w-40 truncate rounded-lg px-3 py-2.5 hover:bg-ink-2 sm:block">{{ user.name }}</a>
-      <a href="{% url 'account' %}" class="grid size-11 place-items-center rounded-lg hover:bg-ink-2 sm:hidden" aria-label="Your account"><svg viewBox="0 0 24 24" class="size-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
-      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="min-h-11 rounded-lg px-3 text-white/80 hover:bg-ink-2 hover:text-white">Log out</button></form>
+      <a href="{% url 'account' %}" class="hidden max-w-40 truncate rounded-full px-4 py-2.5 font-semibold transition-colors hover:bg-white sm:block">{{ user.name }}</a>
+      <a href="{% url 'account' %}" class="grid size-11 place-items-center rounded-full hover:bg-white sm:hidden" aria-label="Your account"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5"/></svg></a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="min-h-11 rounded-full px-2 font-medium whitespace-nowrap sm:px-3 transition-colors hover:bg-white">Log out</button></form>
     </div>
     {% else %}
-    <div class="ml-auto flex items-center gap-2">
-      <a href="{% url 'login' %}" class="rounded-lg px-3 py-2.5 font-medium hover:bg-ink-2">Log in</a>
-      <a href="{% url 'register' %}" class="btn btn-sign">Sign up</a>
+    <div class="ml-auto flex items-center gap-3 max-[400px]:gap-2">
+      <a href="{% url 'login' %}" class="rounded-full px-1 py-2.5 font-semibold whitespace-nowrap underline-offset-4 hover:underline">Log in</a>
+      <a href="{% url 'register' %}" class="btn btn-main max-[400px]:px-3.5">Sign up</a>
     </div>
     {% endif %}
   </div>
@@ -44,14 +42,14 @@
   <p>Confirm <strong>{{ user.email }}</strong> before you report anything. Check your inbox.</p><button class="link min-h-11">Send the link again</button></form></div>
 {% endif %}
 {% endblock %}
-<main id="main" class="flex-1 {% block main_class %}wrap py-8 pb-28 lg:pb-16{% endblock %}">
+<main id="main" class="flex-1 {% block main_class %}wrap py-6 pb-32 sm:py-8 lg:pb-20{% endblock %}">
   {% if messages %}<div class="mb-6 space-y-2" role="status">{% for message in messages %}
-    <p class="rounded-lg border px-4 py-3 font-medium {% if message.level_tag == 'error' %}border-alarm/30 bg-alarm-soft text-alarm{% else %}border-ok/30 bg-ok-soft text-ok{% endif %}">{{ message }}</p>
+    <p class="toast {% if message.level_tag == 'error' %}bg-alarm-soft text-alarm{% else %}bg-leaf text-ink{% endif %}" {% if "Reported." in message.message or "Thanks" in message.message %}data-party{% endif %}>{% if message.level_tag != 'error' %}{% cat_icon "done" %}{% endif %}<span>{{ message }}</span></p>
   {% endfor %}</div>{% endif %}
   {% block content %}{% endblock %}
 </main>
 {% if user.is_authenticated %}{% block tabbar %}
-<nav aria-label="Main" class="no-print fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-white lg:hidden">{% include "_nav.html" with style="bottom" %}</nav>
+<nav aria-label="Main" class="bar no-print">{% include "_nav.html" with style="bottom" %}</nav>
 {% endblock %}{% endif %}
 {% block footer %}{% endblock %}
 </body>

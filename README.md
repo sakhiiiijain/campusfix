@@ -9,7 +9,10 @@ check.
 **Live demo:** [campusfix-app-0b5s.onrender.com](https://campusfix-app-0b5s.onrender.com). It sleeps when idle, so the first visit can take a
 minute. Email is not connected yet.
 
-![Admin overview with the emergency queue](docs/screenshots/admin-overview.png)
+![The front page: a pink hostel where visitors repair a fan, a light, a tap, the Wi-Fi and a door](docs/screenshots/landing.png)
+
+The front page is playable. Repair all five things and night falls. Everything is hand-drawn SVG, CSS and plain
+JavaScript, with no animation library. It respects the reduced-motion setting and has its own pause button.
 
 | Students | Maintenance staff | Admins |
 |---|---|---|
@@ -17,6 +20,8 @@ minute. Email is not connected yet.
 | Get warned about likely duplicates before sending | Start, pause and resolve jobs | Assign, correct danger, override priority |
 | Press "Me too" on someone else's complaint | Close with a note and repair photos | Merge and split complaints |
 | Follow the timeline, rate the repair, reopen it | | Manage people and places, print QR stickers, view analytics |
+
+![Admin overview with the emergency queue](docs/screenshots/admin-overview.png)
 
 ![Phone screens for students and staff](docs/screenshots/phone.png)
 

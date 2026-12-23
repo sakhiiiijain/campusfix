@@ -38,7 +38,28 @@ function fill(level, wanted) {
 function chosen(level, wanted) {
   if (level < 3) fill(level + 1, wanted);
   else hidden.value = selects[3].value === "\u0000" ? "" : selects[3].value;
+  paintPlate();
   clearMatches();
+}
+
+// The door plate fills in as the place is chosen.
+function paintPlate() {
+  const box = document.getElementById("plate");
+  const [building, ...rest] = selects.map((select) =>
+    !select.value || select.value === "\u0000" ? "" : select.selectedOptions[0].textContent,
+  );
+  box.hidden = !building;
+  box.querySelector("b").textContent = building;
+  box.querySelector(".plate div").replaceChildren(
+    ...["Block", "Floor", "Room"].flatMap((name, i) => {
+      if (!rest[i] || rest[i] === "Not divided") return [];
+      const part = document.createElement("span");
+      const label = document.createElement("i");
+      label.textContent = name;
+      part.append(label, rest[i]);
+      return [part];
+    }),
+  );
 }
 
 function pathTo(id) {
@@ -93,7 +114,9 @@ function showMatches(html) {
   send.hidden = true;
   checked = true;
 }
-["category", "title"].forEach((name) => form.elements[name].addEventListener("input", clearMatches));
+form.addEventListener("input", (event) => {
+  if (["category", "title"].includes(event.target.name)) clearMatches();
+});
 
 // With suggestions on screen, Enter would press "Same problem". Make people choose.
 form.addEventListener("keydown", (event) => {

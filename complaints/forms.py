@@ -36,7 +36,8 @@ class ComplaintForm(forms.Form):
         },
     )
     category = forms.ChoiceField(
-        choices=[("", "Choose one"), *Complaint.Category.choices],
+        choices=Complaint.Category,
+        widget=forms.RadioSelect,
         error_messages={"required": "Choose a category."},
     )
     title = forms.CharField(
