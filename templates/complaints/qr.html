@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load campusfix %}{% block title %}QR stickers: {{ building }}{% endblock %}
+{% block content %}<div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3"><h1>Stickers for {{ building }}</h1><button class="btn btn-main" data-print>Print</button></div>
+{% if cards %}<ul class="grid grid-cols-2 gap-4 md:grid-cols-3">{% for location, svg in cards %}<li class="break-inside-avoid rounded-xl border-2 border-ink bg-white p-4 text-center"><p class="font-display text-lg font-bold">Something broken?</p><div class="mx-auto my-2 w-36">{{ svg }}</div><p class="font-semibold">{{ location }}</p><p class="hint">Scan to report it on CampusFix</p></li>{% endfor %}</ul>{% else %}<p>No places in this building.</p>{% endif %}{% endblock %}

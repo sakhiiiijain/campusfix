@@ -9,7 +9,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -34,9 +33,7 @@ class Migration(migrations.Migration):
                 ("floor", models.CharField(blank=True, max_length=20)),
                 (
                     "room",
-                    models.CharField(
-                        help_text="Room number or shared area.", max_length=60
-                    ),
+                    models.CharField(help_text="Room number or shared area.", max_length=60),
                 ),
                 ("is_active", models.BooleanField(default=True)),
             ],
@@ -490,9 +487,7 @@ class Migration(migrations.Migration):
             ],
             options={
                 "constraints": [
-                    models.UniqueConstraint(
-                        fields=("complaint", "user"), name="feedback_once"
-                    ),
+                    models.UniqueConstraint(fields=("complaint", "user"), name="feedback_once"),
                     models.CheckConstraint(
                         condition=models.Q(("rating__range", (1, 5))),
                         name="feedback_rating_1_5",
@@ -508,9 +503,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddIndex(
             model_name="complaint",
-            index=models.Index(
-                fields=["assigned_to", "status"], name="complaint_staff_jobs"
-            ),
+            index=models.Index(fields=["assigned_to", "status"], name="complaint_staff_jobs"),
         ),
         migrations.AddIndex(
             model_name="complaint",

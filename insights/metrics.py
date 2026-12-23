@@ -113,7 +113,7 @@ def summary():
         "complaints_resolved": complaints.filter(status=S.RESOLVED).count(),
         "emergencies_open": Complaint.objects.emergencies().count(),
         "reports_total": reports,
-        "reports_per_complaint": _ratio(reports, real),
+        "reports_per_complaint": round(reports / real, 2) if real else None,
         "avg_resolution_hours": resolution_hours(),
         "staff_response_hours": staff_response_hours(),
         "complaints_reopened": reopened,

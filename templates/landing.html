@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load campusfix %}
+{% block title %}CampusFix: report it once, watch it get fixed{% endblock %}
+{% block main_class %}{% endblock %}
+{% block content %}
+<section class="bg-ink pt-10 pb-16 text-white sm:pt-20 sm:pb-24">
+  <div class="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_1fr]">
+    <div>
+      <h1 class="text-5xl leading-[1.02] font-bold sm:text-6xl lg:text-[4rem]">Report it&nbsp;once.<br>Watch it get&nbsp;fixed.</h1>
+      <p class="mt-6 max-w-lg text-lg text-white/80">Leaking tap, dead fan, broken lock. Tell the campus where it is, add a photo, then see when someone takes the job and how they fixed it.</p>
+      <div class="mt-8 flex flex-wrap gap-3"><a href="{% url 'register' %}" class="btn btn-sign px-6 text-lg">Report a problem</a><a href="{% url 'login' %}" class="btn border border-white/40 px-6 text-lg hover:border-white">Log in</a></div>
+    </div>
+    <figure>
+      <div class="rounded-xl bg-white p-5 text-ink sm:p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="plate"><b>North Hostel</b><div><span><i>Block</i>B</span><span><i>Floor</i>2</span><span><i>Room</i>Washroom</span></div></div>
+          <span class="status status-resolved">Resolved</span>
+        </div>
+        <p class="mt-4 font-display text-2xl leading-tight font-semibold">Tap leaking near the last basin</p>
+        <p class="mt-1 text-muted">10 students reported this</p>
+        <ol class="timeline mt-5">
+          <li><strong>Reported</strong> <span class="hint">Monday, 8:10 am</span></li>
+          <li><strong>Assigned to a plumber</strong> <span class="hint">Monday, 10:30 am</span></li>
+          <li class="good"><strong>Resolved</strong> <span class="hint">Tuesday, 3:45 pm</span><br>Washer replaced. Checked for drips after an hour.</li>
+        </ol>
+      </div>
+      <figcaption class="mt-3 text-sm text-white/70">An example of a finished complaint.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap grid items-center gap-10 py-16 sm:py-24 lg:grid-cols-2">
+  <div class="space-y-2" aria-hidden="true">
+    <p class="slip mr-16 rounded-lg border border-line bg-white px-4 py-3">“tap is leaking pls fix”</p>
+    <p class="slip mr-8 ml-8 rounded-lg border border-line bg-white px-4 py-3">“washroom faucet dripping since monday”</p>
+    <p class="slip mr-12 ml-4 rounded-lg border border-line bg-white px-4 py-3">“water leakage, last basin”</p>
+    <p class="slip ml-0 flex items-center justify-between gap-4 rounded-lg bg-sign px-4 py-4 font-display text-lg font-semibold"><span>One complaint</span><span class="num">10 reports</span></p>
+  </div>
+  <div>
+    <h2 class="text-3xl sm:text-4xl">Ten people, one tap, one job</h2>
+    <p class="mt-4 max-w-prose text-lg text-muted">When someone has already reported the same thing, you see it before you send yours. Press “Me too” and your report joins theirs. The plumber gets one job with ten people behind it, not ten slips of paper.</p>
+  </div>
+</section>
+
+<section class="border-y border-line bg-white">
+  <div class="wrap py-16 sm:py-24">
+    <h2 class="text-3xl sm:text-4xl">Anyone can check the queue</h2>
+    <p class="mt-4 max-w-prose text-lg text-muted">Every complaint has a score, and the sum is on the page. Each student counts once. An admin can override it, and the override is shown with its reason.</p>
+    <dl class="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line text-center sm:grid-cols-[1fr_1fr_1fr_1.1fr]">
+      <div class="flex flex-col bg-white p-6"><dt class="order-2 mt-1 text-muted">danger 3, times 10</dt><dd class="num font-display text-5xl font-bold">30</dd></div>
+      <div class="flex flex-col bg-white p-6"><dt class="order-2 mt-1 text-muted">10 students, times 2</dt><dd class="num font-display text-5xl font-bold">20</dd></div>
+      <div class="flex flex-col bg-white p-6"><dt class="order-2 mt-1 text-muted">4 days waiting, times 2</dt><dd class="num font-display text-5xl font-bold">8</dd></div>
+      <div class="flex flex-col bg-sign p-6"><dt class="order-2 mt-1">priority score</dt><dd class="num font-display text-5xl font-bold">58</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap grid gap-10 py-16 sm:py-24 md:grid-cols-3">
+  <div><h2 class="text-2xl">Students</h2><p class="mt-2 text-muted">Report in under a minute, follow every step, and reopen the job if the fix did not hold.</p></div>
+  <div><h2 class="text-2xl">Maintenance staff</h2><p class="mt-2 text-muted">A list of your own jobs, most urgent first, with the exact room. Close each one with a note and a photo.</p></div>
+  <div><h2 class="text-2xl">Administrators</h2><p class="mt-2 text-muted">Assign work, combine duplicates, and see which rooms break again and again.</p></div>
+</section>
+
+<section class="wrap pb-20"><div class="overflow-hidden rounded-xl border border-alarm/30 bg-white"><div class="hazard"></div><div class="pad"><h2>Someone in danger right now?</h2><p class="mt-1 max-w-prose">Do not wait for a website. Contact {{ EMERGENCY_CONTACT }} first, then report it here so it gets repaired.</p></div></div></section>
+{% endblock %}
+{% block footer %}<footer class="border-t border-line bg-white"><div class="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 py-8 text-sm text-muted"><p>CampusFix is an independent student project. It is not run or endorsed by any university.</p><p><a class="link" href="{% url 'privacy' %}">Privacy</a> &nbsp; <a class="link" href="{% url 'api_docs' %}">API</a></p></div></footer>{% endblock %}

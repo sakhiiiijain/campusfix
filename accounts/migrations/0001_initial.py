@@ -5,7 +5,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = []
@@ -26,9 +25,7 @@ class Migration(migrations.Migration):
                 ("password", models.CharField(max_length=128, verbose_name="password")),
                 (
                     "last_login",
-                    models.DateTimeField(
-                        blank=True, null=True, verbose_name="last login"
-                    ),
+                    models.DateTimeField(blank=True, null=True, verbose_name="last login"),
                 ),
                 ("name", models.CharField(max_length=120)),
                 ("email", models.EmailField(max_length=254, unique=True)),
@@ -59,9 +56,7 @@ class Migration(migrations.Migration):
             options={
                 "ordering": ["name"],
                 "indexes": [
-                    models.Index(
-                        fields=["role", "is_active"], name="accounts_us_role_2b136f_idx"
-                    )
+                    models.Index(fields=["role", "is_active"], name="accounts_us_role_2b136f_idx")
                 ],
                 "constraints": [
                     models.CheckConstraint(
@@ -92,9 +87,7 @@ class Migration(migrations.Migration):
             ],
             options={
                 "indexes": [
-                    models.Index(
-                        fields=["key", "created_at"], name="accounts_au_key_5b2a07_idx"
-                    )
+                    models.Index(fields=["key", "created_at"], name="accounts_au_key_5b2a07_idx")
                 ],
             },
         ),

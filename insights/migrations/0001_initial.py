@@ -6,7 +6,6 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     initial = True
 
     dependencies = [
@@ -37,13 +36,9 @@ class Migration(migrations.Migration):
                 ),
             ],
             options={
-                "indexes": [
-                    models.Index(fields=["date"], name="insights_da_date_52bc07_idx")
-                ],
+                "indexes": [models.Index(fields=["date"], name="insights_da_date_52bc07_idx")],
                 "constraints": [
-                    models.UniqueConstraint(
-                        fields=("user", "date"), name="activity_once_a_day"
-                    )
+                    models.UniqueConstraint(fields=("user", "date"), name="activity_once_a_day")
                 ],
             },
         ),

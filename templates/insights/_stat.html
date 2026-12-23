@@ -1,0 +1,1 @@
+<div class="flex flex-col bg-white p-5"><dt class="hint order-2 mt-1">{{ label }}</dt><dd class="num order-1 font-display font-bold {% if value == 'No data yet' %}text-xl leading-9 text-muted{% else %}text-3xl{% endif %}">{{ value }}</dd>{% if note is not None and note != '' %}<dd class="hint num order-3">{{ note }}{{ note_tail }}</dd>{% endif %}</div>

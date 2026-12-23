@@ -1,0 +1,159 @@
+@import "tailwindcss";
+@source "../templates";
+@source "../static/js";
+@source "../complaints/templatetags";
+
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument";
+  src: url("../fonts/instrument.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Bricolage", system-ui, sans-serif;
+  --font-sans: "Instrument", system-ui, sans-serif;
+  --color-ink: #14202f;
+  --color-ink-2: #22324a;
+  --color-muted: #55616f;
+  --color-line: #d6dce3;
+  --color-paper: #eef1f4;
+  --color-sign: #ffc72e;
+  --color-sign-deep: #f0b400;
+  --color-sign-soft: #fff4d1;
+  --color-link: #1c4fb8;
+  --color-alarm: #c3221f;
+  --color-alarm-soft: #fdeceb;
+  --color-ok: #17734a;
+  --color-ok-soft: #e4f4ec;
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-semibold tracking-tight text-balance; }
+  h1 { @apply text-3xl sm:text-4xl; }
+  h2 { @apply text-xl; }
+  a, button, input, select, textarea, summary {
+    @apply outline-offset-2 focus-visible:outline-3 focus-visible:outline-link;
+  }
+  button, summary, label:has(input[type="radio"]), label:has(input[type="checkbox"]) { cursor: pointer; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+  .card { @apply rounded-xl border border-line bg-white; }
+  .pad { @apply p-5 sm:p-6; }
+  .link { @apply font-medium text-link underline decoration-link/30 underline-offset-3 hover:decoration-link; }
+  .hint { @apply text-sm text-muted; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-semibold whitespace-nowrap transition-colors; }
+  .btn-main { @apply bg-ink text-white hover:bg-ink-2; }
+  .btn-sign { @apply bg-sign text-ink hover:bg-sign-deep; }
+  .btn-line { @apply border border-ink/25 bg-white hover:border-ink; }
+  .btn-alarm { @apply bg-alarm text-white hover:bg-[#a31a17]; }
+  .btn:disabled { @apply cursor-wait opacity-60; }
+
+  .field { @apply block; }
+  .field > span:first-child, .label { @apply mb-1.5 block font-semibold; }
+  .input, .field input:not([type="checkbox"], [type="radio"]), .field select, .field textarea {
+    @apply block min-h-11 w-full rounded-lg border border-[#a9b3bf] bg-white px-3 py-2 placeholder:text-[#6d7885] hover:border-ink;
+  }
+  .field input[type="file"] { @apply cursor-pointer border-dashed py-2.5 text-sm; }
+  .errors { @apply mt-1.5 text-sm font-medium text-alarm; }
+
+  /* Location shown as an enamel door plate */
+  .plate { @apply relative inline-block rounded-md bg-ink px-5 py-2 text-white; }
+  .plate::before, .plate::after {
+    content: ""; @apply absolute top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-white/35;
+  }
+  .plate::before { @apply left-1.5; }
+  .plate::after { @apply right-1.5; }
+  .plate b { @apply block font-display leading-tight font-semibold; }
+  .plate div { @apply mt-0.5 flex flex-wrap gap-x-3 text-sm; }
+  .plate i { @apply mr-1 text-white/70 not-italic; }
+
+  .danger { @apply inline-flex items-center gap-0.5 whitespace-nowrap; }
+  .danger i { @apply h-3 w-1.5 rounded-[1px] bg-line; }
+  .danger em { @apply ml-1.5 text-sm font-semibold not-italic; }
+  .danger-1 i.on { @apply bg-[#7c8896]; }
+  .danger-2 i.on { @apply bg-[#b98a00]; }
+  .danger-3 i.on { @apply bg-[#d07a00]; }
+  .danger-4 i.on { @apply bg-[#d2511a]; }
+  .danger-5 i.on { @apply bg-alarm; }
+  .danger-5 em { @apply text-alarm; }
+
+  .status { @apply inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap; }
+  .status::before { content: ""; @apply size-2.5 rounded-full border-2 border-current; }
+  .status-open { @apply text-[#4b5868]; }
+  .status-assigned { @apply text-[#6b3fb5]; }
+  .status-in_progress { @apply text-link; }
+  .status-in_progress::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+  .status-on_hold { @apply text-[#8a5a00]; }
+  .status-reopened { @apply text-[#b8430f]; }
+  .status-resolved { @apply text-ok; }
+  .status-resolved::before { @apply bg-current; }
+  .status-dismissed, .status-merged { @apply text-muted; }
+  .status-dismissed::before, .status-merged::before { @apply bg-current; }
+
+  .row { @apply grid gap-x-5 gap-y-2 border-t border-line px-5 py-4 first:border-t-0 sm:grid-cols-[1fr_auto] sm:px-6; }
+  .row-link { @apply font-display text-lg leading-snug font-semibold underline-offset-3 hover:underline; }
+
+  .timeline { @apply ml-1.5 border-l-2 border-line; }
+  .timeline > li { @apply relative pb-6 pl-6 last:pb-0; }
+  .timeline > li::before {
+    content: ""; @apply absolute top-1.5 -left-[7px] size-3 rounded-full border-2 border-white bg-ink ring-2 ring-ink;
+  }
+  .timeline > li.good::before { @apply bg-ok ring-ok; }
+  .timeline > li.bad::before { @apply bg-alarm ring-alarm; }
+
+  .photos { @apply mt-3 flex flex-wrap gap-2; }
+  .photos img { @apply size-24 rounded-lg border border-line object-cover; }
+
+  .hazard {
+    @apply h-2;
+    background: repeating-linear-gradient(-45deg, var(--color-alarm) 0 12px, #fff 12px 24px);
+  }
+
+  table.data { @apply w-full text-left; }
+  table.data th { @apply border-b border-line px-3 py-2.5 text-sm font-semibold text-muted; }
+  table.data td { @apply border-b border-line px-3 py-3 align-top; }
+  table.data tr:last-child td { border-bottom: 0; }
+
+  .stars { @apply flex flex-row-reverse justify-end; }
+  .stars label { @apply grid size-11 place-items-center text-3xl leading-none text-[#a9b3bf]; }
+  .stars input { @apply sr-only; }
+  .stars label:hover, .stars label:hover ~ label,
+  .stars label:has(input:checked), .stars label:has(input:checked) ~ label { color: #c98f00; }
+  .stars label:has(input:focus-visible) { @apply rounded outline-3 outline-link; }
+
+  .chart { @apply relative; }
+  .chart svg { @apply block w-full overflow-visible; }
+  .chart text { @apply fill-muted font-sans text-[12px]; }
+  .chart text.value { @apply fill-ink font-semibold; }
+  .tip { @apply pointer-events-none absolute z-10 rounded-md bg-ink px-2.5 py-1.5 text-sm whitespace-nowrap text-white; }
+
+  .tabs { @apply flex gap-1 overflow-x-auto; }
+  .tabs a { @apply rounded-lg px-3 py-2 font-medium whitespace-nowrap text-muted hover:bg-white hover:text-ink; }
+  .tabs a[aria-current] { @apply bg-white font-semibold text-ink; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slip { animation: drop 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; }
+  .slip:nth-child(2) { animation-delay: 0.08s; }
+  .slip:nth-child(3) { animation-delay: 0.16s; }
+  .slip:nth-child(4) { animation-delay: 0.24s; }
+  @keyframes drop { from { opacity: 0; translate: 0 -28px; } }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: #fff; }
+}

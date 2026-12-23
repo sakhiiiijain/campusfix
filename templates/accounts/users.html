@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}People: CampusFix{% endblock %}
+{% block content %}<h1>People</h1>
+<div class="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
+<section class="min-w-0"><form class="flex flex-wrap gap-2" role="search"><input class="input min-w-0 flex-1" type="search" name="q" value="{{ q }}" placeholder="Name or email" aria-label="Search people"><select class="input w-auto" name="role" aria-label="Role"><option value="">Every role</option>{% for value, label in roles %}<option value="{{ value }}" {% if role == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select><button class="btn btn-line">Search</button></form>
+<div class="card mt-4 relative overflow-x-auto"><table class="data"><thead><tr><th>Name</th><th>Role</th><th>Joined</th><th><span class="sr-only">Edit</span></th></tr></thead><tbody>
+{% for person in page %}<tr><td><strong>{{ person.name }}</strong>{% if not person.is_active %} <span class="hint">(closed)</span>{% endif %}<br><span class="hint break-all">{{ person.email }}</span></td><td>{{ person.get_role_display }}{% if person.trade %}<br><span class="hint">{{ person.trade }}</span>{% endif %}</td><td class="whitespace-nowrap">{{ person.created_at|date:"j M Y" }}</td><td><a class="link" href="{% url 'user_edit' person.pk %}">Edit<span class="sr-only"> {{ person.name }}</span></a></td></tr>{% empty %}<tr><td colspan="4">Nobody matches.</td></tr>{% endfor %}
+</tbody></table></div>{% include "_pager.html" with querystring="q="|add:q|add:"&role="|add:role %}</section>
+<section class="card pad"><h2>Add staff or an admin</h2><p class="hint mt-1">You get a link to pass on. They choose their own password.</p><form method="post" class="mt-4 space-y-4">{% csrf_token %}{% include "_form_errors.html" %}{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn btn-main w-full">Add person</button></form></section>
+</div>{% endblock %}

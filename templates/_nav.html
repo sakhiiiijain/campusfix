@@ -1,0 +1,14 @@
+{% if user.is_student %}
+{% include "_navlink.html" with name="home" label="Home" %}
+{% include "_navlink.html" with name="board" label="All complaints" short="Board" %}
+{% include "_navlink.html" with name="complaint_new" label="Report" %}
+{% elif user.is_staff_member %}
+{% include "_navlink.html" with name="jobs" label="My jobs" %}
+{% include "_navlink.html" with name="jobs_done" label="Completed" %}
+{% else %}
+{% include "_navlink.html" with name="manage" label="Overview" %}
+{% include "_navlink.html" with name="queue" label="Complaints" %}
+{% include "_navlink.html" with name="analytics" label="Analytics" %}
+{% include "_navlink.html" with name="users" label="People" %}
+{% include "_navlink.html" with name="locations" label="Places" %}
+{% endif %}

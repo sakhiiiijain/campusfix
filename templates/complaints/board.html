@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}All complaints: CampusFix{% endblock %}
+{% block content %}<div class="flex flex-wrap items-end justify-between gap-4"><div><h1>All complaints</h1><p class="mt-1 text-muted">See your problem here? Open it and press “Me too”.</p></div><a href="{% url 'complaint_new' %}" class="btn btn-sign">Report a problem</a></div>
+<nav class="tabs mt-6" aria-label="Whose complaints"><a href="{% url 'board' %}" {% if not params.mine %}aria-current="page"{% endif %}>Everyone’s</a><a href="?mine=1" {% if params.mine %}aria-current="page"{% endif %}>Reported by me</a></nav>
+<div class="mt-3">{% include "complaints/_filters.html" %}</div>{% include "complaints/_list.html" %}{% endblock %}

@@ -2,7 +2,7 @@ import uuid
 
 from django.conf import settings
 from django.db import models
-from django.db.models import Count, F, Q, Value
+from django.db.models import Case, Count, F, Q, Value, When
 from django.db.models.functions import Coalesce, Extract, Floor, Greatest, Now
 from django.utils import timezone
 
@@ -59,10 +59,16 @@ class ComplaintQuerySet(models.QuerySet):
             + F("unique_reports") * REPORT_WEIGHT
             + F("days_waiting") * DAY_WEIGHT,
             score=Coalesce(F("priority_override"), F("base_score")),
+            # Open emergencies first, then other open work, then closed complaints.
+            tier=Case(
+                When(status__in=Complaint.ACTIVE, danger=EMERGENCY_DANGER, then=Value(0)),
+                When(status__in=Complaint.ACTIVE, then=Value(1)),
+                default=Value(2),
+            ),
         )
 
     def by_urgency(self):
-        return self.with_priority().order_by("-score", "waiting_since", "id")
+        return self.with_priority().order_by("tier", "-score", "waiting_since", "id")
 
     def emergencies(self):
         return self.active().filter(danger=EMERGENCY_DANGER)

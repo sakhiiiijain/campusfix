@@ -1,0 +1,5 @@
+{% extends "accounts/_auth.html" %}{% block title %}Sign up: CampusFix{% endblock %}{% block heading %}Sign up{% endblock %}
+{% block intro %}<p class="mt-2 text-muted">For students. Staff accounts are created by an admin.</p>{% endblock %}
+{% block form %}<form method="post" class="space-y-5">{% csrf_token %}{% include "_form_errors.html" %}{% for field in form %}{% include "_field.html" %}{% endfor %}<button class="btn btn-main w-full">Create account</button>
+<p class="hint">Other students never see your name. <a class="link" href="{% url 'privacy' %}">How we use your data</a></p></form>{% endblock %}
+{% block after %}<p class="mt-5 text-center">Already have an account? <a class="link" href="{% url 'login' %}">Log in</a></p>{% endblock %}

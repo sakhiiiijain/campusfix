@@ -108,7 +108,7 @@ class HistorySerializer(serializers.ModelSerializer):
 
 class ComplaintSerializer(serializers.ModelSerializer):
     location = LocationSerializer(read_only=True)
-    assigned_to = serializers.CharField(source="assigned_to.name", default=None, read_only=True)
+    assigned_to = serializers.SerializerMethodField(help_text="Name; trade when a student asks.")
     unique_reports = serializers.IntegerField(read_only=True)
     days_waiting = serializers.IntegerField(read_only=True)
     base_score = serializers.IntegerField(read_only=True)
@@ -122,6 +122,12 @@ class ComplaintSerializer(serializers.ModelSerializer):
             "status", "assigned_to", "merged_into", "unique_reports", "days_waiting", "base_score",
             "priority_override", "score", "created_at", "updated_at", "resolved_at",
         ]  # fmt: skip
+
+    def get_assigned_to(self, complaint) -> str | None:
+        staff = complaint.assigned_to
+        if staff and self.context["request"].user.is_student:
+            return staff.trade or "Maintenance staff"
+        return staff.name if staff else None
 
 
 class ComplaintDetailSerializer(ComplaintSerializer):

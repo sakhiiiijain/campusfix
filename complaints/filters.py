@@ -3,7 +3,7 @@ from django.db.models import Q
 from .models import Complaint
 
 SORTS = {
-    "urgent": ("-score", "waiting_since", "id"),
+    "urgent": ("tier", "-score", "waiting_since", "id"),
     "newest": ("-created_at", "-id"),
     "oldest": ("waiting_since", "id"),
     "supported": ("-unique_reports", "-score", "id"),

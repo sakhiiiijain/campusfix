@@ -162,6 +162,11 @@ SPECTACULAR_SETTINGS = {
     "SWAGGER_UI_DIST": "SIDECAR",
     "SWAGGER_UI_FAVICON_HREF": "SIDECAR",
     "SERVE_INCLUDE_SCHEMA": False,
+    "ENUM_NAME_OVERRIDES": {
+        "StatusEnum": "complaints.models.Complaint.Status",
+        "CategoryEnum": "complaints.models.Complaint.Category",
+        "DangerEnum": "complaints.models.Complaint.Danger",
+    },
 }
 
 # --- Security -----------------------------------------------------------------

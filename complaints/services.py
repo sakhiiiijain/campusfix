@@ -335,7 +335,8 @@ def assign(user, complaint_id, staff_id):
         if complaint.status == S.ASSIGNED:
             complaint.save()
         else:
-            _set_status(complaint, S.ASSIGNED, user, detail)
+            # Students read this note, so it names the trade and not the person.
+            _set_status(complaint, S.ASSIGNED, user, staff.trade)
         _audit(complaint, AuditEvent.Kind.ASSIGNED, user, detail)
         notify.assigned(complaint, previous)
     return complaint

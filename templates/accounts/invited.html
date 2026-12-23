@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Sign-in link: CampusFix{% endblock %}
+{% block content %}<div class="max-w-2xl"><h1>Give {{ person.name }} this link</h1><p class="mt-2 text-muted">They use it to choose a password. It works once, for 3 days. Send it privately, because anyone who opens it can take over the account.</p>
+<label class="field mt-6"><span>One-time link</span><input readonly value="{{ link }}" data-select></label><a class="btn btn-main mt-5" href="{% url 'users' %}">Done</a></div>{% endblock %}

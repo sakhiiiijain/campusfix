@@ -1,0 +1,6 @@
+{% load campusfix humanize %}<li class="row">
+  <div class="min-w-0"><a class="row-link" href="{% url 'complaint_detail' c.pk %}">{{ c.title }}</a>
+  <p class="mt-1 text-muted">{{ c.location }}</p>
+  <p class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">{% if c.is_emergency %}<strong class="text-alarm">Emergency</strong>{% endif %}<span class="status status-{{ c.status }}">{{ c.get_status_display }}</span>{% danger_dots c.danger %}<span class="hint">{{ c.get_category_display }}</span>{% if c.unique_reports %}<span class="hint num">{{ c.unique_reports }} report{{ c.unique_reports|pluralize }}</span>{% endif %}{% if show_staff %}<span class="hint">{{ c.assigned_to|default:"Nobody assigned" }}</span>{% endif %}</p></div>
+  <div class="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-0">{% if c.score is not None and c.is_active %}<span class="num font-display text-3xl leading-none font-bold">{{ c.score }}</span><span class="hint">{% if c.priority_override is not None %}set by admin{% else %}priority{% endif %}</span>{% else %}<span class="hint">{{ c.created_at|date:"j M Y" }}</span>{% endif %}</div>
+</li>

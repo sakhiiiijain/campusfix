@@ -1,10 +1,12 @@
 from django.urls import path
+from django.views.generic import TemplateView
 
 from . import views
 
 urlpatterns = [
     path("", views.landing, name="landing"),
     path("healthz", views.healthz, name="healthz"),
+    path("privacy/", TemplateView.as_view(template_name="privacy.html"), name="privacy"),
     path("home/", views.home, name="home"),
     path("complaints/", views.board, name="board"),
     path("complaints/new/", views.complaint_new, name="complaint_new"),

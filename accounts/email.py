@@ -41,5 +41,5 @@ class BrevoBackend(BaseEmailBackend):
             data=json.dumps(payload).encode(),
             headers={"api-key": settings.BREVO_API_KEY, "content-type": "application/json"},
         )
-        with urllib.request.urlopen(request, timeout=10):
+        with urllib.request.urlopen(request, timeout=10):  # noqa: S310 - fixed https URL
             pass

@@ -1,6 +1,6 @@
 import csv
 import io
-import mimetypes
+import re
 
 import segno
 from django.conf import settings
@@ -213,6 +213,9 @@ def complaint_detail(request, pk):
         "can_reopen": services.can_reopen(user, complaint),
         "my_feedback": complaint.feedback.filter(user=user).first(),
         "merged_from": complaint.merged_from.all(),
+        "override": complaint.events.filter(kind="priority").last()
+        if complaint.priority_override is not None
+        else None,
     }
     if user.is_admin:
         context |= {
@@ -581,12 +584,12 @@ def notifications(request):
 @login_required
 def media(request, path):
     """Local photo storage only. Cloudinary serves its own URLs."""
-    if settings.USE_CLOUDINARY or not path.startswith("photos/"):
+    if settings.USE_CLOUDINARY or not re.fullmatch(r"photos/[0-9a-f]{32}\.jpg", path):
         raise Http404
     try:
         handle = default_storage.open(path)
-    except (OSError, ValueError) as exc:
+    except OSError as exc:
         raise Http404 from exc
-    response = FileResponse(handle, content_type=mimetypes.guess_type(path)[0] or "image/jpeg")
+    response = FileResponse(handle, content_type="image/jpeg")
     response["Cache-Control"] = "private, max-age=86400"
     return response
