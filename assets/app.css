@@ -230,7 +230,7 @@
   a.number:hover { scale: 1.03; }
   .n-sky { background: #8edbe8; } .n-sun { background: #ffc01f; } .n-rose { background: #f9a29d; } .n-leaf { background: #8fdcaf; }
 
-  .number { @apply relative overflow-hidden; } .number .things { @apply top-3 right-3 bottom-auto; } .number .things svg { @apply size-14 sm:size-20; }
+  .number { @apply relative overflow-hidden; } .number .things { @apply top-3 right-3 bottom-auto; } .number .things svg { @apply size-11 sm:size-14; }
   .things { @apply absolute right-4 bottom-3 flex items-end; } .things svg { @apply size-20 overflow-visible; }
   .mast { @apply relative mb-6 flex min-h-36 items-center overflow-hidden rounded-[2rem] p-6 sm:min-h-48 sm:p-9; } .mast > div:first-child { @apply relative z-10; } .mast p { @apply mt-2 max-w-md; }
   .mast .things svg { @apply -ml-4 size-16 sm:-ml-2 sm:size-32; } @media (max-width: 40rem) { .mast:has(.btn) { @apply pb-24; } }
