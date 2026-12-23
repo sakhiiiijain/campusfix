@@ -45,9 +45,9 @@ first admin if none exists.
 - Register with a campus address and confirm the email. Another domain is refused.
 - Report a problem with a photo. Redeploy, and check that the photo still loads.
 - Assign it, resolve it as staff, then rate and reopen it as the student.
-- `TRUSTED_PROXY_COUNT` is 1 in `render.yaml`, which is an untested guess about Render's proxies. Fail a
-  login on purpose, then look at the newest `login-ip:` key in the `accounts_authattempt` table (Neon has a SQL
-  editor). It should hold your own public address. If it holds a proxy's address, raise the number by one.
+- `TRUSTED_PROXY_COUNT` is 3 for Render. Checked on the live site on 23 December 2026: the login limiter
+  stored the visitor's public address and ignored forged `X-Forwarded-For` headers. Check again if you
+  change host or add a proxy: fail a login, then read the newest `login-ip:` key in `accounts_authattempt`.
 - Open an admin page as a student. You should get "You cannot open this page".
 
 Do not run `scripts/e2e.py` or `seed_demo` against the pilot site. Both create fake data.

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- First public deployment, on Render and Neon
+- Fixed the proxy count for Render, so login limits apply per visitor
+
 ## 1.0.0, 23 December 2026
 
 First complete version.

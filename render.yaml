@@ -31,4 +31,4 @@ services:
       - key: REQUIRE_EMAIL_VERIFICATION
         value: "1"
       - key: TRUSTED_PROXY_COUNT
-        value: "1"
+        value: "3"
