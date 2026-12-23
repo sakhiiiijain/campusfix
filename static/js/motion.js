@@ -7,6 +7,21 @@
   const apply = () => root.toggleAttribute("data-move", read() ? read() === "on" : !quiet.matches);
   apply();
   quiet.addEventListener("change", apply);
+  // Doors: they close on the way out of the front page and open on the next one.
+  try {
+    if (sessionStorage.getItem("door")) root.toggleAttribute("data-enter", true);
+    sessionStorage.removeItem("door");
+  } catch { /* private window */ }
+  addEventListener("pageshow", (event) => event.persisted && (root.removeAttribute("data-leave"), root.removeAttribute("data-enter")));
+  addEventListener("click", (event) => {
+    const link = event.target.closest?.(".landing a[href^='/']");
+    if (!link || !root.hasAttribute("data-move") || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    try { sessionStorage.setItem("door", "1"); } catch { /* private window */ }
+    root.toggleAttribute("data-leave", true);
+    window.sfx?.door();
+    setTimeout(() => (location.href = link.href), 430);
+  });
   window.setMotion = (on) => {
     save(on ? "on" : "off");
     location.reload();

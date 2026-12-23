@@ -41,11 +41,13 @@ async function mend(spot, mine) {
   drive(...STOPS[spot.dataset.fix]);
   await wait(1100);
   rig.classList.add("work");
+  sfx.wrench();
   await wait(800);
   rig.classList.remove("work");
   if (mine !== round) return;
   hostel.querySelector(`[data-room="${spot.dataset.fix}"]`).classList.remove("broken");
   marks[mended].classList.add("on");
+  sfx.fixed(mended);
   mended += 1;
   rig.classList.add("cheer");
   if (mended < spots.length) {
@@ -98,6 +100,7 @@ climb.addEventListener("click", (event) => {
   count.textContent = +count.textContent + 1;
   count.nextSibling.textContent = " students";
   item.dataset.score = +item.dataset.score + 2;
+  sfx.pop();
   item.querySelector("[data-s]").textContent = item.dataset.score;
   [...climb.children].sort((a, b) => b.dataset.score - a.dataset.score).forEach((li) => climb.append(li));
   if (event.isTrusted) button.focus({ preventScroll: true });
@@ -221,6 +224,21 @@ function hoppy(el) {
   });
 }
 
+// The last scene: the same hostel with everything repaired, at night.
+const spare = hostel.querySelector(".hostel-art").cloneNode(true);
+function finale() {
+  const box = $("finale");
+  spare.querySelectorAll(".broken").forEach((room) => room.classList.remove("broken"));
+  spare.removeAttribute("role");
+  spare.removeAttribute("aria-label");
+  box.classList.add("night");
+  box.append(spare);
+  $("finale-sky").classList.add("night");
+  $("finale-sky").append(hero.querySelector(".fireworks").cloneNode(true));
+  gsap.set(spare, { yPercent: 70 });
+  when(box, () => { gsap.to(spare, { yPercent: 0, duration: 1.6, ease: "back.out(1.3)" }); sfx.win(); }, 0.1);
+}
+
 function enter() {
   const letters = chars(hero.querySelector("h1"));
   hoppy(hero.querySelector("h1"));
@@ -267,6 +285,19 @@ function enter() {
     .from(".sun", { y: 500, duration: 1.4, ease: "back.out(1.4)" }, 0.1)
     .from(".hero-copy > p, .hero-act > *, .hero-game", { y: 60, opacity: 0, stagger: 0.09, duration: 0.8, ease: "back.out(2)", clearProps: "all" }, 0.85)
     .from(".spot", { scale: 0, stagger: 0.09, duration: 0.5, ease: "back.out(3)", clearProps: "all" }, 2.6);
+
+  // The dog and the cat do not mind being poked.
+  const dogBody = art.querySelector(".wag").parentNode;
+  const cat = [...art.querySelectorAll(".room")].find((room) => room.dataset.room === "cat");
+  for (const [pet, cry] of [[dogBody, "bark"], [cat, "meow"]]) {
+    if (!pet) continue;
+    pet.classList.add("pet");
+    pet.addEventListener("click", () => {
+      sfx[cry]();
+      const mover = pet.parentNode;
+      if (!gsap.isTweening(mover)) gsap.timeline().to(mover, { y: -46, duration: 0.22, ease: "power2.out" }).to(mover, { y: 0, duration: 0.6, ease: "bounce.out" });
+    });
+  }
 
   // The repairs start by themselves until someone takes over.
   const next = () => {
@@ -328,6 +359,19 @@ function pileUp() {
     width = w;
   }
 
+  // Knocks, louder for harder hits. The duck squeaks.
+  let quiet = 0;
+  Matter.Events.on(engine, "collisionStart", ({ pairs }) => {
+    if (performance.now() < quiet) return;
+    for (const { bodyA, bodyB } of pairs) {
+      const force = Math.hypot(bodyA.velocity.x - bodyB.velocity.x, bodyA.velocity.y - bodyB.velocity.y);
+      if (force < 5) continue;
+      quiet = performance.now() + 55;
+      const duck = [bodyA.label, bodyB.label].includes("duck");
+      return duck ? sfx.squeak() : sfx.knock(force);
+    }
+  });
+
   function fill() {
     ground();
     const small = width < 640;
@@ -340,6 +384,7 @@ function pileUp() {
       const x = width * (0.1 + 0.8 * Math.random());
       const look = { restitution: 0.38, friction: 0.5, density: 0.0012, angle: Math.random() * 6 };
       const body = ROUND.has(el.dataset.t) ? Bodies.circle(x, 0, Math.min(w, h) * 0.47, look) : Bodies.rectangle(x, 0, w * 0.92, h * 0.92, { ...look, chamfer: { radius: 10 * scale } });
+      body.label = el.dataset.t;
       Body.setPosition(body, { x, y: -150 - i * (small ? 120 : 105) });
       Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.2);
       things.push({ el, body, w, h });
@@ -459,6 +504,18 @@ function scrolling() {
   let speed = 0;
   let shownX = 0;
 
+  // The ride starts in the morning and ends at night.
+  const sky = gsap.utils.interpolate(["#8edbe8", "#8edbe8", "#c9ecdf", "#ffe2a3", "#ffc27a", "#f7937b", "#a84a4c", "#123f50", "#0b2f3a"]);
+  const [sun, stars, dusk] = [".ride-sun", ".night-stars", ".dusk"].map((name) => ride.querySelector(name));
+  function sunset(part) {
+    inner.style.backgroundColor = sky(part);
+    sun.style.transform = `translate(${part * -45}vw, ${part * part * 90}svh)`;
+    sun.style.backgroundColor = part > 0.45 ? "#f7817b" : "";
+    stars.style.opacity = clamp((part - 0.74) * 5);
+    dusk.style.opacity = clamp((part - 0.55) * 1.6, 0, 0.6);
+    ride.classList.toggle("late", part > 0.68);
+  }
+
   function measure() {
     const h = innerHeight;
     slabs.forEach((slab) => slab.style.setProperty("--stick", `${Math.min(0, h - slab.offsetHeight)}px`));
@@ -475,7 +532,11 @@ function scrolling() {
     const y = scrollY;
     speed += (y - lastY - speed) * 0.2;
     lastY = y;
-    const tops = slabs.map((slab) => slab.getBoundingClientRect());
+    // A shrunk sheet keeps its bottom edge, so work out the top it would have at full size.
+    const tops = slabs.map((slab) => {
+      const { bottom } = slab.getBoundingClientRect();
+      return { bottom, top: bottom - slab.offsetHeight };
+    });
     slabs.forEach((slab, i) => {
       const away = tops[i].top > h * 1.1;
       if (slab.away !== away) slab.classList.toggle("away", (slab.away = away));
@@ -490,7 +551,9 @@ function scrolling() {
     // The ride
     const box = tops[slabs.indexOf(ride)];
     if (box.top < h && box.bottom > 0) {
-      const along = clamp(-box.top / (ride.offsetHeight - h)) * gap * 3.55;
+      const part = clamp(-box.top / (ride.offsetHeight - h));
+      const along = part * gap * 3.55;
+      sunset(part);
       shownX += (along - shownX) * 0.14;
       const moved = along - shownX;
       for (const part of moving) part.style.setProperty("--go-x", `${shownX.toFixed(1)}px`);
@@ -499,7 +562,7 @@ function scrolling() {
       van.style.setProperty("--lean", `${clamp(moved * -0.02, -7, 7).toFixed(2)}deg`);
       wheels.forEach((wheel) => (wheel.style.rotate = `${shownX * 1.4}deg`));
       stops.forEach((stop, i) => stop.classList.toggle("here", parseFloat(stop.style.getPropertyValue("--at")) - shownX < innerWidth * 0.78));
-      if (!cheered && along > gap * 3.3) { cheered = true; confetti(stops[3].getBoundingClientRect(), 90); }
+      if (!cheered && along > gap * 3.3) { cheered = true; confetti(stops[3].getBoundingClientRect(), 90); sfx.win(); }
     }
     // The running words speed up with the scroll
     for (const line of lines) {
@@ -508,6 +571,7 @@ function scrolling() {
       if (words.away || words.under === 1) break;
       line.el.style.transform = `translateX(${line.x > 0 ? line.x - line.part : line.x}px) skewX(${clamp(speed * line.way * 0.12, -10, 10).toFixed(2)}deg)`;
     }
+    $("hoist").classList.toggle("on", y > 200);
     $("hoist").style.setProperty("--down", clamp(y / (document.documentElement.scrollHeight - h)).toFixed(4));
     requestAnimationFrame(frame);
   }
@@ -656,6 +720,7 @@ function dust() {
       if (grains.length < 320) for (let k = 0; k < 2; k++) grains.push({ x: px + (Math.random() - 0.5) * 44, y: py, vx: (Math.random() - 0.5) * 5, vy: -Math.random() * 4, s: 2 + Math.random() * 3, c: ["#e9b85f", "#c08430", "#f7d58d"][k] || "#d49a3f" });
     }
     last = { x, y };
+    sfx.brush();
     if (!falling) { falling = true; requestAnimationFrame(fly); }
     if (seen.size > 12 * 15 * 0.66) finish();
   };
@@ -682,4 +747,5 @@ if (!calm.matches && window.gsap && window.Matter) {
   scrolling();
   pileUp();
   dust();
+  finale();
 } else hero.classList.add("ready"), hostel.classList.add("ready");

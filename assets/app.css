@@ -46,6 +46,7 @@
 }
 
 @layer base {
+  html:not(:has(.landing)) { scroll-padding-block: 6rem; }
   html { color-scheme: light; -webkit-tap-highlight-color: transparent; }
   body { overflow-x: clip; @apply bg-paper font-sans text-ink antialiased; }
   h1, h2, h3 { @apply font-display font-extrabold text-balance; font-stretch: 108%; letter-spacing: -0.015em; }
@@ -250,6 +251,8 @@
 @keyframes hi { from { transform: rotate(-16deg); } to { transform: rotate(18deg); } }
 @keyframes breathe { to { transform: scaleY(1.05); } }
 @keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes shut { from { transform: translateX(var(--from)); } }
+@keyframes open { to { transform: translateX(var(--from)); visibility: hidden; } }
 @keyframes nudge { 30% { rotate: -2.5deg; } 65% { rotate: 2deg; } }
 @keyframes jiggle { 25% { rotate: -14deg; } 50% { rotate: 11deg; } 75% { rotate: -6deg; } }
 @keyframes pill { from { scale: 0.8; } }
@@ -261,6 +264,15 @@
 @keyframes grow-x { from { transform: scaleX(0); } }
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(231 154 0 / 0.7); } 100% { box-shadow: 0 0 0 14px rgb(231 154 0 / 0); } }
 @keyframes ring { 0%, 60%, 100% { rotate: 0deg; } 66% { rotate: 16deg; } 74% { rotate: -14deg; } 82% { rotate: 9deg; } 90% { rotate: -5deg; } }
+
+/* Two peacock doors close behind you and open on the next page. */
+[data-move]:is([data-leave], [data-enter]) body::before, [data-move]:is([data-leave], [data-enter]) body::after {
+  content: ""; @apply pointer-events-none fixed inset-y-0 z-[60] w-[50.5vw]; --from: -101%; left: 0;
+  background: radial-gradient(circle at calc(100% - 2.2rem) 50%, #ffc01f 0 0.8rem, transparent 0.85rem), linear-gradient(#17909a 0 0) 50% 12% / 62% 34% no-repeat, linear-gradient(#17909a 0 0) 50% 88% / 62% 34% no-repeat, #0b6e75;
+}
+[data-move]:is([data-leave], [data-enter]) body::after { --from: 101%; left: auto; right: 0; background: radial-gradient(circle at 2.2rem 50%, #ffc01f 0 0.8rem, transparent 0.85rem), linear-gradient(#17909a 0 0) 50% 12% / 62% 34% no-repeat, linear-gradient(#17909a 0 0) 50% 88% / 62% 34% no-repeat, #0b6e75; }
+[data-move][data-leave] body::before, [data-move][data-leave] body::after { animation: shut 0.42s var(--ease-out) both; }
+[data-move][data-enter] body::before, [data-move][data-enter] body::after { animation: open 0.7s 0.08s cubic-bezier(0.7, 0, 0.3, 1) both; }
 
 :where([data-move]) {
   main h1 { animation: fall 0.9s var(--ease-drop) backwards; }

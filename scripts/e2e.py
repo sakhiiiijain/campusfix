@@ -94,6 +94,18 @@ with sync_playwright() as p:
     # The broken things fall and can be picked up.
     visitor.locator("#pit").scroll_into_view_if_needed()
     expect(visitor.locator(".pile .thing").first).to_have_css("opacity", "1")
+    # The demo phone reports a made-up problem and follows it to the end.
+    # Sections stack as you scroll, so stop where this one fills the screen.
+    visitor.evaluate("""() => {
+        const slabs = [...document.querySelectorAll("main > .slab")];
+        const last = slabs.findIndex((slab) => slab.id === "try");
+        const end = slabs.slice(0, last + 1).reduce((sum, slab) => sum + slab.offsetHeight, 0);
+        scrollTo(0, end - innerHeight);
+    }""")
+    phone = visitor.locator("#phone")
+    for step in ("Washroom", "Wi-Fi", "Blocks daily use", "Send report"):
+        phone.get_by_role("button", name=step).click()
+    expect(phone.get_by_role("heading", name="Fixed!")).to_be_visible(timeout=12_000)
     # Everything on the hostel can be repaired, also on a device with animation switched off.
     visitor.emulate_media(reduced_motion="reduce")
     visitor.goto(BASE + "/")

@@ -11,7 +11,8 @@ minute. Email is not connected yet.
 
 ![The front page: a pink hostel where visitors repair a fan, a light, a tap, the Wi-Fi and a door](docs/screenshots/landing.png)
 
-The hostel falls together piece by piece, and visitors can repair it. Further down, broken things rain onto the
+The hostel falls together piece by piece, and visitors can repair it. A working demo phone reports a made-up problem in
+four taps. Further down, broken things rain onto the
 headline and can be thrown around, a van drives through the four stops of a repair, and desert sand wipes off a door.
 Built with hand-drawn SVG, [GSAP](https://gsap.com) and [Matter.js](https://brm.io/matter-js/). Visitors whose device
 has animations switched off get a still version and a button to play them.
