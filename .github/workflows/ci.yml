@@ -1,0 +1,44 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: campusfix
+          POSTGRES_PASSWORD: campusfix
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U campusfix" --health-interval 5s --health-retries 10
+    env:
+      DEBUG: "1"
+      SECRET_KEY: ci-only
+      DATABASE_URL: postgres://campusfix:campusfix@localhost:5432/campusfix
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - name: Compiled CSS is up to date
+        run: npm ci && npm run css && git diff --exit-code static/css
+      - run: python manage.py makemigrations --check --dry-run
+      - run: python manage.py migrate --noinput
+      - run: coverage run manage.py test tests && coverage report --fail-under=90
+      - name: Browser test
+        run: |
+          playwright install --with-deps chromium
+          python manage.py seed_demo --password ci-demo-pass
+          python manage.py collectstatic --noinput
+          gunicorn config.wsgi --workers 2 --daemon
+          sleep 3
+          python scripts/e2e.py http://localhost:8000 ci-demo-pass desktop
