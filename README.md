@@ -1,5 +1,7 @@
 # CampusFix
 
+[![CI](https://github.com/sakhiiiijain/campusfix/actions/workflows/ci.yml/badge.svg)](https://github.com/sakhiiiijain/campusfix/actions/workflows/ci.yml)
+
 Students report campus maintenance problems once and follow them until they are fixed. Ten people
 reporting one leaking tap become one job with ten reports behind it, ranked by a score anyone can
 check.
@@ -20,6 +22,7 @@ check.
 You need Python 3.12 or newer and PostgreSQL 14 or newer. Node is only needed to change styles.
 
 ```bash
+git clone https://github.com/sakhiiiijain/campusfix && cd campusfix
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 cp .env.example .env

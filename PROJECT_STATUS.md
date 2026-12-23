@@ -9,6 +9,7 @@ Updated 23 December 2026.
 | Duplicate matching, priority, photos | Done |
 | Notifications, analytics, pilot scorecard | Done |
 | Tests | Done. [Results](docs/TESTING.md) |
+| GitHub | [Public repository](https://github.com/sakhiiiijain/campusfix). First CI run passed |
 | Documentation, interview preparation | Done |
 | Launch kit | Drafts ready. Nothing sent |
 | Deployment | Configured, rehearsed locally. **Not live** |
@@ -26,7 +27,6 @@ Updated 23 December 2026.
 ## Never verified
 
 - The live services: Render, Neon, Cloudinary, Brevo
-- The CI workflow on GitHub, until its first run
 - Behaviour under load
 - The duplicate matcher on real complaints
 
